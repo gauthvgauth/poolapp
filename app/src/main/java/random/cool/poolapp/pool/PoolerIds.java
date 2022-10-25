@@ -1,6 +1,6 @@
-package random.cool.poolapp;
+package random.cool.poolapp.pool;
 
-public enum Poolers {
+public enum PoolerIds {
     VINCE_GAUTHIER,
     CHUCK_SILVER,
     MICK_MALLET,

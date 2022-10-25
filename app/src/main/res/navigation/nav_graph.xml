@@ -7,9 +7,9 @@
 
     <fragment
         android:id="@+id/FirstFragment"
-        android:name="random.cool.poolapp.FirstFragment"
-        android:label="@string/first_fragment_label"
-        tools:layout="@layout/fragment_first">
+        android:name="random.cool.poolapp.UI.LeaderboardFragment"
+        android:label="@string/leaderboard_fragment_label"
+        tools:layout="@layout/leaderboard_fragment">
 
         <action
             android:id="@+id/action_FirstFragment_to_SecondFragment"
@@ -17,9 +17,9 @@
     </fragment>
     <fragment
         android:id="@+id/SecondFragment"
-        android:name="random.cool.poolapp.SecondFragment"
-        android:label="@string/second_fragment_label"
-        tools:layout="@layout/fragment_second">
+        android:name="random.cool.poolapp.UI.PoolerDetailsFragment"
+        android:label="@string/details_fragment_label"
+        tools:layout="@layout/details_fragment">
 
         <action
             android:id="@+id/action_SecondFragment_to_FirstFragment"

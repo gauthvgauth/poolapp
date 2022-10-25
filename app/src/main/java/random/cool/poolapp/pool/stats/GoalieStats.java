@@ -1,11 +1,11 @@
-package random.cool.poolapp;
+package random.cool.poolapp.pool.stats;
 
 public class GoalieStats {
-    private int _wins = 0;
-    private int _shutouts = 0;
-    private int _gamesPlayed = 0;
+    private int _wins;
+    private int _shutouts;
+    private int _gamesPlayed;
 
-    GoalieStats(int wins, int shutouts, int gamesPlayed) {
+    public GoalieStats(int wins, int shutouts, int gamesPlayed) {
         _wins = wins;
         _shutouts = shutouts;
         _gamesPlayed = gamesPlayed;

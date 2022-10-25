@@ -1,7 +1,7 @@
-package random.cool.poolapp;
+package random.cool.poolapp.pool;
 
 public class PoolerHelper {
-    public static String getPoolerDataFileName(Poolers id) {
+    public static String getPoolerDataFileName(PoolerIds id) {
         switch (id) {
             case VINCE_GAUTHIER:
                 return "vincent.json";
@@ -33,7 +33,7 @@ public class PoolerHelper {
         return "";
     }
 
-    public static String getPoolerName(Poolers id) {
+    public static String getPoolerName(PoolerIds id) {
         switch (id) {
             case VINCE_GAUTHIER:
                 return "Vincent Gauthier";

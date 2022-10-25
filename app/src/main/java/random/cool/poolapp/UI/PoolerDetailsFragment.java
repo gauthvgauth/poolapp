@@ -1,4 +1,4 @@
-package random.cool.poolapp;
+package random.cool.poolapp.UI;
 
 import android.os.Bundle;
 import android.view.LayoutInflater;
@@ -7,13 +7,11 @@ import android.view.ViewGroup;
 
 import androidx.annotation.NonNull;
 import androidx.fragment.app.Fragment;
-import androidx.navigation.fragment.NavHostFragment;
+import random.cool.poolapp.databinding.DetailsFragmentBinding;
 
-import random.cool.poolapp.databinding.FragmentFirstBinding;
+public class PoolerDetailsFragment extends Fragment {
 
-public class FirstFragment extends Fragment {
-
-    private FragmentFirstBinding binding;
+    private DetailsFragmentBinding binding;
 
     @Override
     public View onCreateView(
@@ -21,7 +19,7 @@ public class FirstFragment extends Fragment {
             Bundle savedInstanceState
     ) {
 
-        binding = FragmentFirstBinding.inflate(inflater, container, false);
+        binding = DetailsFragmentBinding.inflate(inflater, container, false);
         return binding.getRoot();
 
     }
@@ -29,13 +27,13 @@ public class FirstFragment extends Fragment {
     public void onViewCreated(@NonNull View view, Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
-        binding.buttonFirst.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                NavHostFragment.findNavController(FirstFragment.this)
-                        .navigate(R.id.action_FirstFragment_to_SecondFragment);
-            }
-        });
+//        binding.buttonSecond.setOnClickListener(new View.OnClickListener() {
+//            @Override
+//            public void onClick(View view) {
+//                NavHostFragment.findNavController(PoolerDetailsFragment.this)
+//                        .navigate(R.id.action_SecondFragment_to_FirstFragment);
+//            }
+//        });
     }
 
     @Override
