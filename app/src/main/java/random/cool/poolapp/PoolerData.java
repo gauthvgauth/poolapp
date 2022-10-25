@@ -24,20 +24,42 @@ public class PoolerData {
     private Poolers _id;
     private Context _context;
     private static final String TAG = PoolerData.class.getName();
+    private boolean _dataReady = false;
+
+    public PlayerStats getStatsForPlayer(String playerName) {
+        String nameToUse = playerName.toUpperCase(Locale.ROOT);
+        if (_offense.containsKey(nameToUse)) {
+            return _playerStats.get(_offense.get(nameToUse));
+        } else if (_defense.containsKey(nameToUse)) {
+            return _playerStats.get(_defense.get(nameToUse));
+        }
+        return new PlayerStats(0, 0, 0);
+    }
+
+    public GoalieStats getStatsForGoalie(String goalieName) {
+        String nameToUse = goalieName.toUpperCase(Locale.ROOT);
+        return _goalieStats.get(_goalies.get(nameToUse));
+    }
+
     private HashMap<String, Integer> _offense;
     private HashMap<String, Integer> _defense;
     private HashMap<String, Integer> _goalies;
+    private HashMap<Integer, PlayerStats> _playerStats;
+    private HashMap<Integer, GoalieStats> _goalieStats;
 
     PoolerData(Context context, Poolers id) {
         _offense = new HashMap<>();
         _defense = new HashMap<>();
         _goalies = new HashMap<>();
+        _playerStats = new HashMap<>();
+        _goalieStats = new HashMap<>();
         _context = context;
         _id = id;
-        loadData();
+        loadDataFromJSON();
+        updateStats();
     }
 
-    private void loadData() {
+    private void loadDataFromJSON() {
         String fileName = PoolerHelper.getPoolerDataFileName(_id);
         try {
             JSONObject obj = new JSONObject(loadJson(fileName)); // TODO: fix warning
@@ -72,6 +94,28 @@ public class PoolerData {
         } catch (JSONException e) {
             e.printStackTrace();
         }
+    }
+
+    private void updateStats() {
+        new Thread(new Runnable() {
+            @Override
+            public void run() {
+                for (int playerId : _offense.values()) {
+                    PlayerStats stats = NhlApiHandler.getInstance().getPlayerStats(playerId);
+                    _playerStats.put(playerId, stats);
+                }
+                for (int playerId : _defense.values()) {
+                    PlayerStats stats = NhlApiHandler.getInstance().getPlayerStats(playerId);
+                    _playerStats.put(playerId, stats);
+                }
+                for (int goalieId : _goalies.values()) {
+                    GoalieStats stats = NhlApiHandler.getInstance().getGoalieStats(goalieId);
+                    _goalieStats.put(goalieId, stats);
+                }
+                _dataReady = true;
+                Log.d("vincent", "done updating");
+            }
+        }).start();
     }
 
     private String loadJson(String fileName) {
@@ -156,5 +200,21 @@ public class PoolerData {
         } catch (IOException e) {
             e.printStackTrace();
         }
+    }
+
+    public HashMap<String, Integer> getOffense() {
+        return _offense;
+    }
+
+    public HashMap<String, Integer> getDefense() {
+        return _defense;
+    }
+
+    public HashMap<String, Integer> getGoalies() {
+        return _goalies;
+    }
+
+    public boolean isDataReady() {
+        return _dataReady;
     }
 }
