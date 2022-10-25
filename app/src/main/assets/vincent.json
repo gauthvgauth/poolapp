@@ -3,76 +3,76 @@
     "name": "Vincent Gauthier",
     "offense": [
         {
-            "id": -1,
-            "name": "ANDREI SVECHNIKOV"
-        },
-        {
-            "id": -1,
-            "name": "NATHAN MACKINNON"
-        },
-        {
-            "id": -1,
+            "id": 8478010,
             "name": "BRAYDEN POINT"
         },
         {
-            "id": -1,
-            "name": "BRYAN RUST"
-        },
-        {
-            "id": -1,
-            "name": "BROCK BOESER"
-        },
-        {
-            "id": -1,
-            "name": "WILLIAM KARLSSON"
-        },
-        {
-            "id": -1,
-            "name": "NIKOLAJ EHLERS"
-        },
-        {
-            "id": -1,
-            "name": "JAKUB VORACEK"
-        },
-        {
-            "id": -1,
+            "id": 8475784,
             "name": "JEFF SKINNER"
         },
         {
-            "id": -1,
+            "id": 8474161,
+            "name": "JAKUB VORACEK"
+        },
+        {
+            "id": 8477940,
+            "name": "NIKOLAJ EHLERS"
+        },
+        {
+            "id": 8475810,
+            "name": "BRYAN RUST"
+        },
+        {
+            "id": 8477492,
+            "name": "NATHAN MACKINNON"
+        },
+        {
+            "id": 8478444,
+            "name": "BROCK BOESER"
+        },
+        {
+            "id": 8476448,
+            "name": "WILLIAM KARLSSON"
+        },
+        {
+            "id": 8480830,
+            "name": "ANDREI SVECHNIKOV"
+        },
+        {
+            "id": 8473419,
             "name": "BRAD MARCHAND"
         }
     ],
     "defense": [
         {
-            "id": -1,
-            "name": "NOAH HANIFIN"
-        },
-        {
-            "id": -1,
+            "id": 8477950,
             "name": "TONY DEANGELO"
         },
         {
-            "id": -1,
-            "name": "MIKHAIL SERGACHEV"
+            "id": 8478396,
+            "name": "NOAH HANIFIN"
         },
         {
-            "id": -1,
+            "id": 8480800,
+            "name": "QUINN HUGHES"
+        },
+        {
+            "id": 8475690,
             "name": "CHRIS TANEV"
         },
         {
-            "id": -1,
-            "name": "QUINN HUGHES"
+            "id": 8479410,
+            "name": "MIKHAIL SERGACHEV"
         }
     ],
     "goalies": [
         {
-            "id": -1,
-            "name": "FREDERIK ANDERSEN"
+            "id": 8478024,
+            "name": "VILLE HUSSO"
         },
         {
-            "id": -1,
-            "name": "VILLE HUSSO"
+            "id": 8475883,
+            "name": "FREDERIK ANDERSEN"
         }
     ]
 }

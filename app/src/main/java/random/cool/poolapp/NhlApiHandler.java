@@ -26,7 +26,6 @@ public class NhlApiHandler {
         data = new HashMap<>();
         for(Poolers poolerId : Poolers.values()) {
             data.put(poolerId, new PoolerData(context, poolerId));
-            break; // TODO: remove after implementing everyone
         }
     }
 
@@ -49,7 +48,7 @@ public class NhlApiHandler {
                             int id = person.getInt("id");
                             for (PoolerData poolerData : data.values()) {
                                 if(poolerData.hasPlayer(name)) {
-                                    Log.d("VINCENT", name + " " + id);
+                                    poolerData.updateId(name, id);
                                     found += 1;
                                 }
                             }
@@ -59,6 +58,9 @@ public class NhlApiHandler {
                     }
                 }
                 Log.d("VINCENT", "FOUND: " + found);
+                for (PoolerData poolerData : data.values()) {
+                    poolerData.writeToFile();
+                }
             }
         }).start();
     }

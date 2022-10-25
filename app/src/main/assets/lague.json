@@ -1,0 +1,78 @@
+{
+    "id": 7,
+    "name": "Philip Lague",
+    "offense": [
+        {
+            "id": 8476826,
+            "name": "YANNI GOURDE"
+        },
+        {
+            "id": 8476479,
+            "name": "PHILLIP DANAULT"
+        },
+        {
+            "id": 8476460,
+            "name": "MARK SCHEIFELE"
+        },
+        {
+            "id": 8475794,
+            "name": "TYLER SEGUIN"
+        },
+        {
+            "id": 8474564,
+            "name": "STEVEN STAMKOS"
+        },
+        {
+            "id": 8475765,
+            "name": "VLADIMIR TARASENKO"
+        },
+        {
+            "id": 8476458,
+            "name": "RYAN STROME"
+        },
+        {
+            "id": 8471214,
+            "name": "ALEX OVECHKIN"
+        },
+        {
+            "id": 8476539,
+            "name": "JONATHAN MARCHESSAULT"
+        },
+        {
+            "id": 8476432,
+            "name": "BOONE JENNER"
+        }
+    ],
+    "defense": [
+        {
+            "id": 8475167,
+            "name": "VICTOR HEDMAN"
+        },
+        {
+            "id": 8474563,
+            "name": "DREW DOUGHTY"
+        },
+        {
+            "id": 8477495,
+            "name": "SETH JONES"
+        },
+        {
+            "id": 8476854,
+            "name": "HAMPUS LINDHOLM"
+        },
+        {
+            "id": 8475200,
+            "name": "DMITRY ORLOV"
+        }
+    ],
+    "goalies": [
+        {
+            "id": 8475683,
+            "name": "SERGEI BOBROVSKY"
+        },
+        {
+            "id": 8478492,
+            "name": "ILYA SAMSONOV"
+        }
+    ]
+}

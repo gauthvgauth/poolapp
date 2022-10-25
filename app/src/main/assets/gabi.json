@@ -1,0 +1,78 @@
+{
+    "id": 8,
+    "name": "Gabi Vigeant",
+    "offense": [
+        {
+            "id": 8476882,
+            "name": "TEUVO TERAVAINEN"
+        },
+        {
+            "id": 8477501,
+            "name": "VALERI NICHUSHKIN"
+        },
+        {
+            "id": 8477476,
+            "name": "ARTTURI LEHKONEN"
+        },
+        {
+            "id": 8478975,
+            "name": "MASON MARCHMENT"
+        },
+        {
+            "id": 8479385,
+            "name": "JORDAN KYROU"
+        },
+        {
+            "id": 8476456,
+            "name": "JONATHAN HUBERDEAU"
+        },
+        {
+            "id": 8476453,
+            "name": "NIKITA KUCHEROV"
+        },
+        {
+            "id": 8483524,
+            "name": "SHANE WRIGHT"
+        },
+        {
+            "id": 8475754,
+            "name": "BROCK NELSON"
+        },
+        {
+            "id": 8480002,
+            "name": "NICO HISCHIER"
+        }
+    ],
+    "defense": [
+        {
+            "id": 8474578,
+            "name": "ERIK KARLSSON"
+        },
+        {
+            "id": 8478430,
+            "name": "OLIVER KYLINGTON"
+        },
+        {
+            "id": 8477498,
+            "name": "DARNELL NURSE"
+        },
+        {
+            "id": 8475197,
+            "name": "TYSON BARRIE"
+        },
+        {
+            "id": 8474716,
+            "name": "JARED SPURGEON"
+        }
+    ],
+    "goalies": [
+        {
+            "id": 8476945,
+            "name": "CONNOR HELLEBUYCK"
+        },
+        {
+            "id": 8480280,
+            "name": "JEREMY SWAYMAN"
+        }
+    ]
+}

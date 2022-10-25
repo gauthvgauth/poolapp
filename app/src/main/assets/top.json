@@ -1,0 +1,78 @@
+{
+    "id": 12,
+    "name": "Dave Viens",
+    "offense": [
+        {
+            "id": 8476887,
+            "name": "FILIP FORSBERG"
+        },
+        {
+            "id": 8479343,
+            "name": "CLAYTON KELLER"
+        },
+        {
+            "id": 8478449,
+            "name": "ROOPE HINTZ"
+        },
+        {
+            "id": 8476455,
+            "name": "GABRIEL LANDESKOG"
+        },
+        {
+            "id": 8477497,
+            "name": "SEAN MONAHAN"
+        },
+        {
+            "id": 8480064,
+            "name": "JOSH NORRIS"
+        },
+        {
+            "id": 8479337,
+            "name": "ALEX DEBRINCAT"
+        },
+        {
+            "id": 8479400,
+            "name": "PIERRE-LUC DUBOIS"
+        },
+        {
+            "id": 8477951,
+            "name": "NICK SCHMALTZ"
+        },
+        {
+            "id": 8476346,
+            "name": "JOHNNY GAUDREAU"
+        }
+    ],
+    "defense": [
+        {
+            "id": 8477932,
+            "name": "AARON EKBLAD"
+        },
+        {
+            "id": 8478397,
+            "name": "RASMUS ANDERSSON"
+        },
+        {
+            "id": 8475906,
+            "name": "JOHN KLINGBERG"
+        },
+        {
+            "id": 8476856,
+            "name": "MATT DUMBA"
+        },
+        {
+            "id": 8478407,
+            "name": "VINCE DUNN"
+        }
+    ],
+    "goalies": [
+        {
+            "id": 8479979,
+            "name": "JAKE OETTINGER"
+        },
+        {
+            "id": 8476999,
+            "name": "LINUS ULLMARK"
+        }
+    ]
+}

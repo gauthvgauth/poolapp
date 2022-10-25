@@ -1,0 +1,78 @@
+{
+    "id": 2,
+    "name": "Michael Mallet",
+    "offense": [
+        {
+            "id": 8477946,
+            "name": "DYLAN LARKIN"
+        },
+        {
+            "id": 8476905,
+            "name": "CHANDLER STEPHENSON"
+        },
+        {
+            "id": 8476468,
+            "name": "J.T. MILLER"
+        },
+        {
+            "id": 8475166,
+            "name": "JOHN TAVARES"
+        },
+        {
+            "id": 8477451,
+            "name": "RYAN HARTMAN"
+        },
+        {
+            "id": 8473986,
+            "name": "ALEX KILLORN"
+        },
+        {
+            "id": 8481559,
+            "name": "JACK HUGHES"
+        },
+        {
+            "id": 8477479,
+            "name": "TYLER BERTUZZI"
+        },
+        {
+            "id": 8477402,
+            "name": "PAVEL BUCHNEVICH"
+        },
+        {
+            "id": 8477933,
+            "name": "SAM REINHART"
+        }
+    ],
+    "defense": [
+        {
+            "id": 8477986,
+            "name": "BRANDON MONTOUR"
+        },
+        {
+            "id": 8480871,
+            "name": "ADAM BOQVIST"
+        },
+        {
+            "id": 8476892,
+            "name": "COLTON PARAYKO"
+        },
+        {
+            "id": 8478055,
+            "name": "GUSTAV FORSLING"
+        },
+        {
+            "id": 8474031,
+            "name": "KEVIN SHATTENKIRK"
+        }
+    ],
+    "goalies": [
+        {
+            "id": 8474593,
+            "name": "JACOB MARKSTROM"
+        },
+        {
+            "id": 8476883,
+            "name": "ANDREI VASILEVSKIY"
+        }
+    ]
+}

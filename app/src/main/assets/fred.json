@@ -1,0 +1,78 @@
+{
+    "id": 4,
+    "name": "Freddy Gallant",
+    "offense": [
+        {
+            "id": 8475158,
+            "name": "RYAN O'REILLY"
+        },
+        {
+            "id": 8475184,
+            "name": "CHRIS KREIDER"
+        },
+        {
+            "id": 8478472,
+            "name": "MATHIEU JOSEPH"
+        },
+        {
+            "id": 8480801,
+            "name": "BRADY TKACHUK"
+        },
+        {
+            "id": 8477942,
+            "name": "KEVIN FIALA"
+        },
+        {
+            "id": 8477404,
+            "name": "JAKE GUENTZEL"
+        },
+        {
+            "id": 8478402,
+            "name": "CONNOR MCDAVID"
+        },
+        {
+            "id": 8477960,
+            "name": "ADRIAN KEMPE"
+        },
+        {
+            "id": 8475913,
+            "name": "MARK STONE"
+        },
+        {
+            "id": 8476461,
+            "name": "SEAN COUTURIER"
+        }
+    ],
+    "defense": [
+        {
+            "id": 8478038,
+            "name": "DEVON TOEWS"
+        },
+        {
+            "id": 8476853,
+            "name": "MORGAN RIELLY"
+        },
+        {
+            "id": 8476869,
+            "name": "BRADY SKJEI"
+        },
+        {
+            "id": 8474590,
+            "name": "JOHN CARLSON"
+        },
+        {
+            "id": 8479398,
+            "name": "SAMUEL GIRARD"
+        }
+    ],
+    "goalies": [
+        {
+            "id": 8470594,
+            "name": "MARC-ANDRE FLEURY"
+        },
+        {
+            "id": 8476341,
+            "name": "ANTON FORSBERG"
+        }
+    ]
+}

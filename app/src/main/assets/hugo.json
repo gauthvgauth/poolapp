@@ -1,0 +1,78 @@
+{
+    "id": 11,
+    "name": "Hugo Deshaies",
+    "offense": [
+        {
+            "id": 8477444,
+            "name": "ANDRE BURAKOVSKY"
+        },
+        {
+            "id": 8481540,
+            "name": "COLE CAUFIELD"
+        },
+        {
+            "id": 8477429,
+            "name": "ANDREW COPP"
+        },
+        {
+            "id": 8478427,
+            "name": "SEBASTIAN AHO"
+        },
+        {
+            "id": 8482109,
+            "name": "ALEXIS LAFRENIÈRE"
+        },
+        {
+            "id": 8476292,
+            "name": "ONDREJ PALAT"
+        },
+        {
+            "id": 8474102,
+            "name": "DAVID PERRON"
+        },
+        {
+            "id": 8475744,
+            "name": "EVGENY KUZNETSOV"
+        },
+        {
+            "id": 8476459,
+            "name": "MIKA ZIBANEJAD"
+        },
+        {
+            "id": 8470794,
+            "name": "JOE PAVELSKI"
+        }
+    ],
+    "defense": [
+        {
+            "id": 8476885,
+            "name": "JACOB TROUBA"
+        },
+        {
+            "id": 8475764,
+            "name": "CAM FOWLER"
+        },
+        {
+            "id": 8476958,
+            "name": "JACCOB SLAVIN"
+        },
+        {
+            "id": 8480069,
+            "name": "CALE MAKAR"
+        },
+        {
+            "id": 8479325,
+            "name": "CHARLIE MCAVOY"
+        }
+    ],
+    "goalies": [
+        {
+            "id": 8475311,
+            "name": "DARCY KUEMPER"
+        },
+        {
+            "id": 8476412,
+            "name": "JORDAN BINNINGTON"
+        }
+    ]
+}

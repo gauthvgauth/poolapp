@@ -1,0 +1,78 @@
+{
+    "id": 3,
+    "name": "Julien Mailloux",
+    "offense": [
+        {
+            "id": 8479318,
+            "name": "AUSTON MATTHEWS"
+        },
+        {
+            "id": 8478439,
+            "name": "TRAVIS KONECNY"
+        },
+        {
+            "id": 8477944,
+            "name": "JAKUB VRANA"
+        },
+        {
+            "id": 8478445,
+            "name": "MATHEW BARZAL"
+        },
+        {
+            "id": 8477956,
+            "name": "DAVID PASTRNAK"
+        },
+        {
+            "id": 8480018,
+            "name": "NICK SUZUKI"
+        },
+        {
+            "id": 8481533,
+            "name": "TREVOR ZEGRAS"
+        },
+        {
+            "id": 8476881,
+            "name": "TOMAS HERTL"
+        },
+        {
+            "id": 8478398,
+            "name": "KYLE CONNOR"
+        },
+        {
+            "id": 8477015,
+            "name": "CONNOR BROWN"
+        }
+    ],
+    "defense": [
+        {
+            "id": 8478460,
+            "name": "ZACH WERENSKI"
+        },
+        {
+            "id": 8478882,
+            "name": "VLADISLAV GAVRIKOV"
+        },
+        {
+            "id": 8476792,
+            "name": "TOREY KRUG"
+        },
+        {
+            "id": 8478469,
+            "name": "THOMAS CHABOT"
+        },
+        {
+            "id": 8481542,
+            "name": "MORITZ SEIDER"
+        }
+    ],
+    "goalies": [
+        {
+            "id": 8479394,
+            "name": "CARTER HART"
+        },
+        {
+            "id": 8475831,
+            "name": "PHILIPP GRUBAUER"
+        }
+    ]
+}

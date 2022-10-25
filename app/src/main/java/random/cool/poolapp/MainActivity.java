@@ -46,7 +46,6 @@ public class MainActivity extends AppCompatActivity {
         });
 
         handler = new NhlApiHandler(getApplicationContext());
-        handler.updatePlayerIds();
     }
 
     @Override

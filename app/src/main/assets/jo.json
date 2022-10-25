@@ -1,0 +1,78 @@
+{
+    "id": 9,
+    "name": "Jonathan Rochon",
+    "offense": [
+        {
+            "id": 8471218,
+            "name": "BLAKE WHEELER"
+        },
+        {
+            "id": 8482078,
+            "name": "LUCAS RAYMOND"
+        },
+        {
+            "id": 8479407,
+            "name": "JESPER BRATT"
+        },
+        {
+            "id": 8475692,
+            "name": "MATS ZUCCARELLO"
+        },
+        {
+            "id": 8477964,
+            "name": "IVAN BARBASHEV"
+        },
+        {
+            "id": 8480023,
+            "name": "ROBERT THOMAS"
+        },
+        {
+            "id": 8478873,
+            "name": "TROY TERRY"
+        },
+        {
+            "id": 8479314,
+            "name": "MATTHEW TKACHUK"
+        },
+        {
+            "id": 8482665,
+            "name": "MATTY BENIERS"
+        },
+        {
+            "id": 8478550,
+            "name": "ARTEMI PANARIN"
+        }
+    ],
+    "defense": [
+        {
+            "id": 8476923,
+            "name": "DAMON SEVERSON"
+        },
+        {
+            "id": 8482142,
+            "name": "JAMIE DRYSDALE"
+        },
+        {
+            "id": 8476906,
+            "name": "SHAYNE GOSTISBEHERE"
+        },
+        {
+            "id": 8480839,
+            "name": "RASMUS DAHLIN"
+        },
+        {
+            "id": 8477447,
+            "name": "SHEA THEODORE"
+        }
+    ],
+    "goalies": [
+        {
+            "id": 8478007,
+            "name": "ELVIS MERZLIKINS"
+        },
+        {
+            "id": 8477465,
+            "name": "TRISTAN JARRY"
+        }
+    ]
+}

@@ -1,0 +1,78 @@
+{
+    "id": 10,
+    "name": "Julien Beaudry",
+    "offense": [
+        {
+            "id": 8481557,
+            "name": "MATT BOLDY"
+        },
+        {
+            "id": 8478483,
+            "name": "MITCHELL MARNER"
+        },
+        {
+            "id": 8482116,
+            "name": "TIM STÜTZLE"
+        },
+        {
+            "id": 8477500,
+            "name": "BO HORVAT"
+        },
+        {
+            "id": 8480027,
+            "name": "JASON ROBERTSON"
+        },
+        {
+            "id": 8474141,
+            "name": "PATRICK KANE"
+        },
+        {
+            "id": 8478420,
+            "name": "MIKKO RANTANEN"
+        },
+        {
+            "id": 8482093,
+            "name": "SETH JARVIS"
+        },
+        {
+            "id": 8479420,
+            "name": "TAGE THOMPSON"
+        },
+        {
+            "id": 8480208,
+            "name": "DRAKE BATHERSON"
+        }
+    ],
+    "defense": [
+        {
+            "id": 8480036,
+            "name": "MIRO HEISKANEN"
+        },
+        {
+            "id": 8476875,
+            "name": "MIKE MATHESON"
+        },
+        {
+            "id": 8480865,
+            "name": "NOAH DOBSON"
+        },
+        {
+            "id": 8477504,
+            "name": "JOSH MORRISSEY"
+        },
+        {
+            "id": 8480803,
+            "name": "EVAN BOUCHARD"
+        }
+    ],
+    "goalies": [
+        {
+            "id": 8478009,
+            "name": "ILYA SOROKIN"
+        },
+        {
+            "id": 8477967,
+            "name": "THATCHER DEMKO"
+        }
+    ]
+}

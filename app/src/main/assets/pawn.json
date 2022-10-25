@@ -1,0 +1,78 @@
+{
+    "id": 5,
+    "name": "Etienne Tremblay",
+    "offense": [
+        {
+            "id": 8478233,
+            "name": "ANDREW MANGIAPANE"
+        },
+        {
+            "id": 8477949,
+            "name": "ALEX TUCH"
+        },
+        {
+            "id": 8478864,
+            "name": "KIRILL KAPRIZOV"
+        },
+        {
+            "id": 8477496,
+            "name": "ELIAS LINDHOLM"
+        },
+        {
+            "id": 8478414,
+            "name": "TIMO MEIER"
+        },
+        {
+            "id": 8476454,
+            "name": "RYAN NUGENT-HOPKINS"
+        },
+        {
+            "id": 8477493,
+            "name": "ALEKSANDER BARKOV"
+        },
+        {
+            "id": 8478047,
+            "name": "MICHAEL BUNTING"
+        },
+        {
+            "id": 8475169,
+            "name": "EVANDER KANE"
+        },
+        {
+            "id": 8470638,
+            "name": "PATRICE BERGERON"
+        }
+    ],
+    "defense": [
+        {
+            "id": 8477346,
+            "name": "MACKENZIE WEEGAR"
+        },
+        {
+            "id": 8470613,
+            "name": "BRENT BURNS"
+        },
+        {
+            "id": 8480145,
+            "name": "NEAL PIONK"
+        },
+        {
+            "id": 8479425,
+            "name": "FILIP HRONEK"
+        },
+        {
+            "id": 8471724,
+            "name": "KRIS LETANG"
+        }
+    ],
+    "goalies": [
+        {
+            "id": 8480382,
+            "name": "ALEXANDAR GEORGIEV"
+        },
+        {
+            "id": 8477424,
+            "name": "JUUSE SAROS"
+        }
+    ]
+}

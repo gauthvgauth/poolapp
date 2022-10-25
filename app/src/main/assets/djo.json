@@ -1,0 +1,78 @@
+{
+    "id": 6,
+    "name": "Djo Heb",
+    "offense": [
+        {
+            "id": 8473512,
+            "name": "CLAUDE GIROUX"
+        },
+        {
+            "id": 8475168,
+            "name": "MATT DUCHENE"
+        },
+        {
+            "id": 8475791,
+            "name": "TAYLOR HALL"
+        },
+        {
+            "id": 8471675,
+            "name": "SIDNEY CROSBY"
+        },
+        {
+            "id": 8473449,
+            "name": "KYLE OKPOSO"
+        },
+        {
+            "id": 8475798,
+            "name": "MIKAEL GRANLUND"
+        },
+        {
+            "id": 8475793,
+            "name": "RYAN JOHANSEN"
+        },
+        {
+            "id": 8477939,
+            "name": "WILLIAM NYLANDER"
+        },
+        {
+            "id": 8471685,
+            "name": "ANZE KOPITAR"
+        },
+        {
+            "id": 8474053,
+            "name": "LOGAN COUTURE"
+        }
+    ],
+    "defense": [
+        {
+            "id": 8475171,
+            "name": "OLIVER EKMAN-LARSSON"
+        },
+        {
+            "id": 8474565,
+            "name": "ALEX PIETRANGELO"
+        },
+        {
+            "id": 8470966,
+            "name": "MARK GIORDANO"
+        },
+        {
+            "id": 8475753,
+            "name": "JUSTIN FAULK"
+        },
+        {
+            "id": 8474600,
+            "name": "ROMAN JOSI"
+        }
+    ],
+    "goalies": [
+        {
+            "id": 8477968,
+            "name": "ALEX NEDELJKOVIC"
+        },
+        {
+            "id": 8471734,
+            "name": "JONATHAN QUICK"
+        }
+    ]
+}

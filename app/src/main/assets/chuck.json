@@ -1,0 +1,78 @@
+{
+    "id": 1,
+    "name": "Chuck Silver",
+    "offense": [
+        {
+            "id": 8473548,
+            "name": "PHIL KESSEL"
+        },
+        {
+            "id": 8471215,
+            "name": "EVGENI MALKIN"
+        },
+        {
+            "id": 8475170,
+            "name": "BRAYDEN SCHENN"
+        },
+        {
+            "id": 8479339,
+            "name": "PATRIK LAINE"
+        },
+        {
+            "id": 8475786,
+            "name": "ZACH HYMAN"
+        },
+        {
+            "id": 8477934,
+            "name": "LEON DRAISAITL"
+        },
+        {
+            "id": 8475172,
+            "name": "NAZEM KADRI"
+        },
+        {
+            "id": 8475726,
+            "name": "TYLER TOFFOLI"
+        },
+        {
+            "id": 8478403,
+            "name": "JACK EICHEL"
+        },
+        {
+            "id": 8480012,
+            "name": "ELIAS PETTERSSON"
+        }
+    ],
+    "defense": [
+        {
+            "id": 8476462,
+            "name": "DOUGIE HAMILTON"
+        },
+        {
+            "id": 8479323,
+            "name": "ADAM FOX"
+        },
+        {
+            "id": 8479345,
+            "name": "JAKOB CHYCHRUN"
+        },
+        {
+            "id": 8473507,
+            "name": "JEFF PETRY"
+        },
+        {
+            "id": 8478500,
+            "name": "IVAN PROVOROV"
+        }
+    ],
+    "goalies": [
+        {
+            "id": 8475789,
+            "name": "JACK CAMPBELL"
+        },
+        {
+            "id": 8478048,
+            "name": "IGOR SHESTERKIN"
+        }
+    ]
+}
