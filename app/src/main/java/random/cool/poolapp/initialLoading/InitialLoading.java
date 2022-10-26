@@ -1,13 +1,5 @@
 package random.cool.poolapp.initialLoading;
 
-import android.util.Log;
-
-import org.json.JSONArray;
-import org.json.JSONException;
-import org.json.JSONObject;
-
-import java.util.ArrayList;
-
 public class InitialLoading { // Unused, was used to map the players to their ID's in the NHL API's system
     // TODO: make this compile? Maybe?
     // Unused, used for initial mapping of player name to ID

@@ -5,12 +5,21 @@ import android.content.Context;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
-import java.util.HashMap;
+
+import random.cool.poolapp.pool.players.Goalie;
+import random.cool.poolapp.pool.players.Player;
+import random.cool.poolapp.pool.players.stats.GoalieStats;
+import random.cool.poolapp.pool.players.stats.PlayerStats;
 
 public class PoolStatsManager {
     private PoolerList _poolers = new PoolerList();
     private static PoolStatsManager instance = null;
     public boolean dataReady = false;
+    private final int GOALIE_WINS_MODIFIER = 3;
+    private final int GOALIE_SHUTOUT_MODIFIER = 2;
+    private final int GOAL_MODIFIER = 1;
+    private final int ASSISTS_MODIFIER = 1;
+    private final int HAT_TRICK_MODIFIER = 2;
 
     public static PoolStatsManager getInstance() {
         if (instance == null) {
@@ -66,5 +75,41 @@ public class PoolStatsManager {
 
     public PoolerList getPoolers() {
         return _poolers;
+    }
+
+    public int calculatePoolPoints(PlayerStats stats) {
+        return stats.getGoals() * GOAL_MODIFIER + stats.getAssists() * ASSISTS_MODIFIER + stats.getHatTricks() * HAT_TRICK_MODIFIER;
+    }
+
+    public int calculatePoolPoints(GoalieStats stats) {
+        return stats.getWins() * GOALIE_WINS_MODIFIER + stats.getShutouts() * GOALIE_SHUTOUT_MODIFIER;
+    }
+
+    public ArrayList<Player> getSortedPlayersList(PoolerIds id) {
+        PoolerData pooler = _poolers.get(id);
+        ArrayList<Player> toReturn = pooler.getPlayers();
+
+        Collections.sort(toReturn, new Comparator<Player>(){
+            public int compare(Player o1, Player o2)
+            {
+                return calculatePoolPoints(o2.getStats()) - calculatePoolPoints(o1.getStats());
+            }
+        });
+
+        return toReturn;
+    }
+
+    public ArrayList<Goalie> getSortedGoaliesList(PoolerIds id) {
+        PoolerData pooler = _poolers.get(id);
+        ArrayList<Goalie> toReturn = pooler.getGoalies();
+
+        Collections.sort(toReturn, new Comparator<Goalie>(){
+            public int compare(Goalie o1, Goalie o2)
+            {
+                return calculatePoolPoints(o2.getStats()) - calculatePoolPoints(o1.getStats());
+            }
+        });
+
+        return toReturn;
     }
 }

@@ -1,4 +1,4 @@
-package random.cool.poolapp.pool.stats;
+package random.cool.poolapp.pool.players.stats;
 
 public class GoalieStats {
     private int _wins;

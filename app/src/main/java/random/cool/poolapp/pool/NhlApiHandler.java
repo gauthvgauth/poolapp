@@ -13,9 +13,8 @@ import java.net.HttpURLConnection;
 import java.net.MalformedURLException;
 import java.net.URL;
 
-import random.cool.poolapp.pool.stats.GoalieStats;
-import random.cool.poolapp.pool.stats.PlayerPosition;
-import random.cool.poolapp.pool.stats.PlayerStats;
+import random.cool.poolapp.pool.players.stats.GoalieStats;
+import random.cool.poolapp.pool.players.stats.PlayerStats;
 
 public class NhlApiHandler {
     // TODO: https://statsapi.web.nhl.com/api/v1/game/ID/boxscore for boxscore
@@ -61,7 +60,7 @@ public class NhlApiHandler {
             e.printStackTrace();
         }
 
-        return new PlayerStats(assists, goals, gamesPlayed, hatTricks, PlayerPosition.DEFENSE);
+        return new PlayerStats(assists, goals, gamesPlayed, hatTricks);
     }
 
     public GoalieStats getGoalieStats(int playerId) {
@@ -88,19 +87,6 @@ public class NhlApiHandler {
                     shutouts += stats.getInt("shutouts");
                 }
             }
-//            JSONObject obj = new JSONObject(jsonString);
-//            JSONArray statsParent = obj.getJSONArray("stats");
-//            if (!statsParent.isNull(0)) {
-//                JSONArray splits = statsParent.getJSONObject(0).getJSONArray("splits");
-//                if (!splits.isNull(0)) {
-//                    JSONObject relevantSplit = splits.getJSONObject(0);
-//                    assert (relevantSplit.getString("season").equals("20222023"));
-//                    JSONObject stats = relevantSplit.getJSONObject("stat");
-//                    wins = stats.getInt("wins");
-//                    shutouts = stats.getInt("shutouts");
-//                    gamesPlayed = stats.getInt("games");
-//                }
-//            }
         } catch (JSONException e) {
             e.printStackTrace();
         }

@@ -1,6 +1,7 @@
 package random.cool.poolapp.UI;
 
 import android.os.Bundle;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -10,14 +11,17 @@ import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.fragment.app.Fragment;
+import androidx.navigation.fragment.NavHostFragment;
 
-import random.cool.poolapp.pool.PoolStatsManager;
-import random.cool.poolapp.pool.PoolerData;
 import random.cool.poolapp.R;
 import random.cool.poolapp.databinding.LeaderboardFragmentBinding;
+import random.cool.poolapp.pool.PoolStatsManager;
+import random.cool.poolapp.pool.PoolerData;
+import random.cool.poolapp.pool.PoolerHelper;
+import random.cool.poolapp.pool.PoolerIds;
 import random.cool.poolapp.pool.PoolerList;
 
-public class LeaderboardFragment extends Fragment {
+public class LeaderboardFragment extends Fragment implements TextView.OnClickListener {
     private LeaderboardFragmentBinding binding;
 
     @Override
@@ -53,11 +57,18 @@ public class LeaderboardFragment extends Fragment {
                             // Set position number
                             ((TextView)row.findViewById(R.id.position)).setText(String.valueOf(i));
                             // Set pooler name
-                            ((TextView)row.findViewById(R.id.poolername)).setText(pooler.getName());
+                            TextView poolerNameTextView = (TextView) row.findViewById(R.id.poolername);
+                            poolerNameTextView.setText(pooler.getName());
                             // Set number of games
                             ((TextView)row.findViewById(R.id.games)).setText(String.valueOf(pooler.getTotalGames()));
                             // Set total points
                             ((TextView)row.findViewById(R.id.points)).setText(String.valueOf(pooler.getTotalPoolPoints()));
+                            ((TextView)row.findViewById(R.id.points)).setText(String.valueOf(pooler.getTotalPoolPoints()));
+
+                            // Set click on pooler name
+                            poolerNameTextView.setId(pooler.getId().ordinal());
+                            poolerNameTextView.setOnClickListener(LeaderboardFragment.this);
+                            // Add to table
                             table.addView(row);
                             i++;
                         }
@@ -73,4 +84,13 @@ public class LeaderboardFragment extends Fragment {
         binding = null;
     }
 
+    @Override
+    public void onClick(View v) {
+        Bundle args = new Bundle();
+        Log.d("Vincent", "SENDING ID: " + String.valueOf(v.getId()));
+        args.putInt("poolerId", v.getId());
+        args.putString("playerName", PoolerHelper.getPoolerName(PoolerIds.values()[v.getId()]));
+        NavHostFragment.findNavController(LeaderboardFragment.this)
+                .navigate(R.id.action_leaderboard_to_details, args);
+    }
 }

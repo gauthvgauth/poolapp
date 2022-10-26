@@ -12,8 +12,11 @@
         tools:layout="@layout/leaderboard_fragment">
 
         <action
-            android:id="@+id/action_FirstFragment_to_SecondFragment"
+            android:id="@+id/action_leaderboard_to_details"
             app:destination="@id/SecondFragment" />
+            <argument
+                android:name="poolerId"
+                app:argType="integer" />
     </fragment>
     <fragment
         android:id="@+id/SecondFragment"

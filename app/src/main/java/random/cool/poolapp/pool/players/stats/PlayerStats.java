@@ -1,17 +1,15 @@
-package random.cool.poolapp.pool.stats;
+package random.cool.poolapp.pool.players.stats;
 
 public class PlayerStats {
     private int _assists;
     private int _goals;
     private int _gamesPlayed;
     private int _hatTricks;
-    private PlayerPosition _position;
 
-    public PlayerStats(int assists, int goals, int gamesPlayed, int hatTricks, PlayerPosition position) {
+    public PlayerStats(int assists, int goals, int gamesPlayed, int hatTricks) {
         _assists = assists;
         _goals = goals;
         _gamesPlayed = gamesPlayed;
-        _position = position;
         _hatTricks = hatTricks;
     }
 
@@ -34,6 +32,4 @@ public class PlayerStats {
     public int getPoints() {
         return _assists + _goals;
     }
-
-    public PlayerPosition getPosition() { return _position;}
 }

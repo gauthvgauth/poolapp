@@ -2,5 +2,5 @@
     <string name="app_name">PoolApp</string>
     <!-- Strings used for fragments for navigation -->
     <string name="leaderboard_fragment_label">Leaderboard</string>
-    <string name="details_fragment_label">Player</string>
+    <string name="details_fragment_label">{playerName}</string>
 </resources>

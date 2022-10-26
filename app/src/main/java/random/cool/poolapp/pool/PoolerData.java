@@ -7,12 +7,13 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-import java.util.HashMap;
-import java.util.Locale;
+import java.util.ArrayList;
 
-import random.cool.poolapp.pool.stats.GoalieStats;
-import random.cool.poolapp.pool.stats.PlayerPosition;
-import random.cool.poolapp.pool.stats.PlayerStats;
+import random.cool.poolapp.pool.players.Goalie;
+import random.cool.poolapp.pool.players.Player;
+import random.cool.poolapp.pool.players.PlayerPosition;
+import random.cool.poolapp.pool.players.stats.GoalieStats;
+import random.cool.poolapp.pool.players.stats.PlayerStats;
 import random.cool.poolapp.utils.FileUtils;
 
 public class PoolerData {
@@ -20,11 +21,8 @@ public class PoolerData {
     private Context _context;
     private static final String TAG = PoolerData.class.getName();
     private boolean _dataReady = false;
-    // TODO: there should not be 4 hashmaps
-    private HashMap<Integer, String> _players  = new HashMap<>();
-    private HashMap<Integer, String> _goalies  = new HashMap<>();
-    private HashMap<Integer, PlayerStats> _playerStats  = new HashMap<>();
-    private HashMap<Integer, GoalieStats> _goalieStats  = new HashMap<>();
+    private ArrayList<Player> _players = new ArrayList<>();
+    private ArrayList<Goalie> _goalies = new ArrayList<>();
     private int _totalPoolPoints = 0;
 
     // TODO: Get from the game endpoint
@@ -53,21 +51,21 @@ public class PoolerData {
                 JSONObject inside = offense.getJSONObject(i);
                 String playerName = inside.getString("name");
                 int playerId = inside.getInt("id");
-                _players.put(playerId, playerName);
+                _players.add(new Player(playerName, playerId, PlayerPosition.OFFENSE));
             }
             assert (defense.length() == 5);
             for (int i = 0; i < defense.length(); i++) {
                 JSONObject inside = defense.getJSONObject(i);
                 String playerName = inside.getString("name");
                 int playerId = inside.getInt("id");
-                _players.put(playerId, playerName);
+                _players.add(new Player(playerName, playerId, PlayerPosition.DEFENSE));
             }
             assert (goalies.length() == 2);
             for (int i = 0; i < goalies.length(); i++) {
                 JSONObject inside = goalies.getJSONObject(i);
                 String playerName = inside.getString("name");
                 int playerId = inside.getInt("id");
-                _goalies.put(playerId, playerName);
+                _goalies.add(new Goalie(playerName, playerId));
             }
         } catch (JSONException e) {
             e.printStackTrace();
@@ -78,16 +76,15 @@ public class PoolerData {
         new Thread(new Runnable() {
             @Override
             public void run() {
-                for (int playerId : _players.keySet()) {
-                    PlayerStats stats = NhlApiHandler.getInstance().getPlayerStats(playerId);
-                    _playerStats.put(playerId, stats);
+                for (Player player : _players) {
+                    PlayerStats stats = NhlApiHandler.getInstance().getPlayerStats(player.getId());
+                    player.setStats(stats);
                 }
-                for (int goalieId : _goalies.keySet()) {
-                    GoalieStats stats = NhlApiHandler.getInstance().getGoalieStats(goalieId);
-                    _goalieStats.put(goalieId, stats);
+                for (Goalie goalie : _goalies) {
+                    GoalieStats stats = NhlApiHandler.getInstance().getGoalieStats(goalie.getId());
+                    goalie.setStats(stats);
                 }
                 _dataReady = true;
-                Log.d("vincent", "done updating");
             }
         }).start();
     }
@@ -100,24 +97,25 @@ public class PoolerData {
             JSONArray offense = new JSONArray();
             JSONArray defense = new JSONArray();
 
-            // TODO: fix
-//            for(String playerName : _players.values()) {
-//                JSONObject player = new JSONObject();
-//                player.put("id", _players.get(playerName));
-//                player.put("name", playerName);
-//
-//                if(player.getPo)
-//                offense.put(player);
-//                defense.put(player);
-//            }
-//            out.put("offense", offense);
-//            out.put("defense", defense);
+            for(Player player: _players) {
+                JSONObject playerJson = new JSONObject();
+                playerJson.put("id", player.getId());
+                playerJson.put("name", player.getName());
+
+                if(player.getPosition() == PlayerPosition.OFFENSE) {
+                    offense.put(playerJson);
+                } else {
+                    defense.put(playerJson);
+                }
+            }
+            out.put("offense", offense);
+            out.put("defense", defense);
 
             JSONArray goalies = new JSONArray();
-            for(String playerName : _goalies.values()) {
+            for(Goalie goalie : _goalies) {
                 JSONObject player = new JSONObject();
-                player.put("id", _goalies.get(playerName));
-                player.put("name", playerName);
+                player.put("id", goalie.getId());
+                player.put("name", goalie.getName());
                 goalies.put(player);
             }
             out.put("goalies", goalies);
@@ -127,11 +125,11 @@ public class PoolerData {
         return out;
     }
 
-    public HashMap<Integer, String> getPlayers() {
+    public ArrayList<Player> getPlayers() {
         return _players;
     }
 
-    public HashMap<Integer, String> getGoalies() {
+    public ArrayList<Goalie> getGoalies() {
         return _goalies;
     }
 
@@ -139,67 +137,53 @@ public class PoolerData {
         return _dataReady;
     }
 
-
-    public PlayerStats getStatsForPlayer(String playerName) {
-        String nameToUse = playerName.toUpperCase(Locale.ROOT);
-        if (_players.containsKey(nameToUse)) {
-            return _playerStats.get(_players.get(nameToUse));
-        }
-        return new PlayerStats(0, 0, 0, 0, PlayerPosition.DEFENSE);
-    }
-
-    public GoalieStats getStatsForGoalie(String goalieName) {
-        String nameToUse = goalieName.toUpperCase(Locale.ROOT);
-        return _goalieStats.get(_goalies.get(nameToUse));
-    }
-
     public int getTotalGames() {
         int totalGames = 0;
-        for (PlayerStats stats : _playerStats.values()) {
-            totalGames += stats.getGamesPlayed();
+        for (Player player: _players) {
+            totalGames += player.getStats().getGamesPlayed();
         }
-        for (GoalieStats stats : _goalieStats.values()) {
-            totalGames += stats.getGamesPlayed();
+        for (Goalie goalie : _goalies) {
+            totalGames += goalie.getStats().getGamesPlayed();
         }
         return totalGames;
     }
 
     public int getGoalieWins() {
         int wins = 0;
-        for (GoalieStats stats : _goalieStats.values()) {
-            wins += stats.getWins();
+        for (Goalie goalie : _goalies) {
+            wins += goalie.getStats().getWins();
         }
         return wins;
     }
 
     public int getGoalieShutouts() {
         int shutouts = 0;
-        for (GoalieStats stats : _goalieStats.values()) {
-            shutouts += stats.getShutouts();
+        for (Goalie goalie : _goalies) {
+            shutouts += goalie.getStats().getShutouts();
         }
         return shutouts;
     }
 
     public int getGoals() {
         int goals = 0;
-        for (PlayerStats stats : _playerStats.values()) {
-            goals += stats.getGoals();
+        for (Player player: _players) {
+            goals += player.getStats().getGoals();
         }
         return goals;
     }
 
     public int getAssists() {
         int assists = 0;
-        for (PlayerStats stats : _playerStats.values()) {
-            assists += stats.getAssists();
+        for (Player player: _players) {
+            assists += player.getStats().getAssists();
         }
         return assists;
     }
 
     public int getTotalHatTricks() {
         int hatTricks = 0;
-        for (PlayerStats stats : _playerStats.values()) {
-            hatTricks += stats.getHatTricks();
+        for (Player player: _players) {
+            hatTricks += player.getStats().getHatTricks();
         }
         return hatTricks;
     }
