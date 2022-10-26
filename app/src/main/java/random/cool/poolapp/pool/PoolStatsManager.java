@@ -51,7 +51,7 @@ public class PoolStatsManager {
             }
         }
         for (PoolerData poolerData: _poolers) {
-            int totalPoints = poolerData.getGoals() + poolerData.getAssists();
+            int totalPoints = poolerData.getGoals() + poolerData.getAssists() + poolerData.getTotalHatTricks() * 2;
             totalPoints += poolerData.getGoalieWins() * 3 + poolerData.getGoalieShutouts() * 2;
             poolerData.setTotalPoolPoints(totalPoints);
         }
@@ -61,7 +61,6 @@ public class PoolStatsManager {
                 return o2.getTotalPoolPoints() - o1.getTotalPoolPoints();
             }
         });
-        _poolers.get(PoolerIds.HUGO_DESHAIES).debugInfo();
         dataReady = true;
     }
 

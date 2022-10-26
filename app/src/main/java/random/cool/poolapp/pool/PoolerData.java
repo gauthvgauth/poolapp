@@ -222,23 +222,27 @@ public class PoolerData {
 
     public void debugInfo() {
         Log.d("Vincent", "Pooler " + PoolerHelper.getPoolerName(_id) + " total pool points: " + _totalPoolPoints);
-        for(int id : _playerStats.keySet()) {
-            String printOut = _players.get(id) + "(" + id + ")" + " has ";
-            PlayerStats playerStats = _playerStats.get(id);
-            printOut +=  playerStats.getGoals() + " goals, " + playerStats.getAssists() + " assists, " + playerStats.getPoints() + " points.";
-            printOut += " In " + playerStats.getGamesPlayed() + " games.";
-
-            Log.d("Vincent", printOut);
-        }
-
-        for(int id : _goalies.keySet()) {
-            String printOut = _goalies.get(id) + "(" + id + ")" + " has ";
-            GoalieStats playerStats = _goalieStats.get(id);
-            printOut +=  playerStats.getWins() + " wins, " + playerStats.getShutouts() + " shutouts.";
-            printOut += " In " + playerStats.getGamesPlayed() + " games.";
-            printOut += "\nMeaning a pool point contribution of " + String.valueOf(playerStats.getWins()*3 + playerStats.getShutouts()*2);
-
-            Log.d("Vincent", printOut);
-        }
+        Log.d("Vincent", getGoals() + " goals, " + getTotalHatTricks() + " hattricks, " + getAssists() + " assists, ");
+        Log.d("Vincent", getGoalieWins() + " wins " + getGoalieShutouts() + " shutouts");
+//        for(int id : _playerStats.keySet()) {
+//            String printOut = _players.get(id) + "(" + id + ")" + " has ";
+//            PlayerStats playerStats = _playerStats.get(id);
+//            printOut +=  playerStats.getGoals() + " goals, " + playerStats.getAssists() + " assists, " + playerStats.getPoints() + " points.";
+//            printOut += "And " + playerStats.getHatTricks() + " hat tricks in " + playerStats.getGamesPlayed() + " games.";
+//            printOut += " In " + playerStats.getGamesPlayed() + " games.";
+//            printOut += "\nMeaning a pool point contribution of " + String.valueOf(playerStats.getPoints() + playerStats.getHatTricks()*2);
+//
+//            Log.d("Vincent", printOut);
+//        }
+//
+//        for(int id : _goalies.keySet()) {
+//            String printOut = _goalies.get(id) + "(" + id + ")" + " has ";
+//            GoalieStats playerStats = _goalieStats.get(id);
+//            printOut +=  playerStats.getWins() + " wins, " + playerStats.getShutouts() + " shutouts.";
+//            printOut += " In " + playerStats.getGamesPlayed() + " games.";
+//            printOut += "\nMeaning a pool point contribution of " + String.valueOf(playerStats.getWins()*3 + playerStats.getShutouts()*2);
+//
+//            Log.d("Vincent", printOut);
+//        }
     }
 }

@@ -52,8 +52,9 @@ public class NhlApiHandler {
                     assert (currGame.getString("season").equals("20222023"));
                     JSONObject stats = currGame.getJSONObject("stat");
                     assists += stats.getInt("assists");
-                    goals += stats.getInt("goals");
-                    hatTricks += goals % 3;
+                    int gameGoals = stats.getInt("goals");
+                    goals += gameGoals;
+                    hatTricks += Math.floorDiv(gameGoals, 3);
                 }
             }
         } catch (JSONException e) {
