@@ -3,4 +3,8 @@
     <!-- Strings used for fragments for navigation -->
     <string name="leaderboard_fragment_label">Leaderboard</string>
     <string name="details_fragment_label">{playerName}</string>
+    <string name="total_games">%d games</string>
+    <string name="name_placeholder">Name Placeholder</string>
+    <string name="tens_placeholder">34</string>
+    <string name="hundreds_placeholder">226</string>
 </resources>

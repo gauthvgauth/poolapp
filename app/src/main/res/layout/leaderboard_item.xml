@@ -1,76 +1,57 @@
 <?xml version="1.0" encoding="utf-8"?>
-<TableRow xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/leaderboardLayout"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
+    android:layout_height="45dp"
+    android:background="@drawable/leaderboard_rectangle"
+    android:minHeight="45dp"
     android:orientation="horizontal">
 
+    <TextView
+        android:id="@+id/leaderboardPosition"
+        android:layout_width="20dp"
+        android:layout_height="match_parent"
+        android:text="@string/tens_placeholder"
+        android:textStyle="bold"
+        android:gravity="center_horizontal|center_vertical"
+        android:textSize="15sp"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="1dp"
+        android:layout_marginBottom="1dp"/>
+    <LinearLayout
+        android:id="@+id/poolerInfoLayout"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center_horizontal|center_vertical"
+        android:orientation="vertical"
+        android:layout_weight="1"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="1dp"
+        android:layout_marginBottom="1dp">
+        <TextView
+            android:id="@+id/leaderboardPoolerName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/name_placeholder"
+            android:textStyle="bold"
+            android:textSize="20sp"/>
+        <TextView
+            android:id="@+id/leaderboardGames"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/total_games"
+            android:textSize="12sp"/>
+    </LinearLayout>
 
     <TextView
-        android:id="@+id/position"
-        android:layout_width="10dp"
-        android:layout_height="wrap_content"
-        android:text="0"
-        android:layout_weight="2"
-        android:layout_gravity="center_vertical"/>
-
-    <RelativeLayout
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_weight="8">
-<!--        <RelativeLayout-->
-<!--            android:id="@+id/topUsersLeaderboardItem_layoutPicUser"-->
-<!--            android:layout_width="wrap_content"-->
-<!--            android:layout_height="wrap_content"-->
-<!--            android:layout_gravity="center_vertical">-->
-
-<!--            &lt;!&ndash;            <ImageView&ndash;&gt;-->
-<!--            &lt;!&ndash;                android:id="@+id/topUsersLeaderboardItem_userIcon"&ndash;&gt;-->
-<!--            &lt;!&ndash;                android:layout_width="50dp"&ndash;&gt;-->
-<!--            &lt;!&ndash;                android:layout_height="50dp"&ndash;&gt;-->
-<!--            &lt;!&ndash;                android:layout_centerHorizontal="true"/>&ndash;&gt;-->
-
-<!--        </RelativeLayout>-->
-        <TextView
-            android:id="@+id/poolername"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center_vertical"
-            android:layout_centerVertical="true"
-            android:gravity="center_vertical|center_horizontal"
-            android:text="username"
-            android:layout_marginStart="8dp"/>
-    </RelativeLayout>
-
-
-    <RelativeLayout
-        android:id="@+id/scoreLayout"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_weight="2">
-
-        <TextView
-            android:id="@+id/games"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_alignParentStart="true"
-            android:layout_centerVertical="true"
-            android:gravity="left"
-            android:text="150" />
-    </RelativeLayout>
-
-    <RelativeLayout
-        android:id="@+id/pointsLayout"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_weight="2">
-
-        <TextView
-            android:id="@+id/points"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_centerVertical="true"
-            android:layout_gravity="right"
-            android:text="200" />
-    </RelativeLayout>
-</TableRow>
+        android:id="@+id/leaderboardPoints"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center_vertical|end"
+        android:text="@string/hundreds_placeholder"
+        android:textColor="?colorPrimary"
+        android:textSize="25sp"
+        android:layout_marginTop="1dp"
+        android:layout_marginBottom="1dp"
+        android:layout_marginEnd="20dp"
+        android:layout_weight="1"/>
+</LinearLayout>
