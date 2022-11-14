@@ -1,80 +1,116 @@
 <?xml version="1.0" encoding="utf-8"?>
-<TableRow xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/goalieItem"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:orientation="horizontal">
+    android:layout_height="45dp"
+    android:background="@drawable/leaderboard_rectangle"
+    android:minHeight="45dp"
+    android:orientation="horizontal"
+    android:baselineAligned="false">
 
-    <RelativeLayout
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_weight="8">
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:gravity="center_horizontal|center_vertical"
+        android:orientation="vertical"
+        android:layout_weight="4"
+        android:layout_marginStart="5dp">
         <TextView
             android:id="@+id/playerName"
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_gravity="center_vertical"
-            android:layout_centerVertical="true"
-            android:gravity="center_vertical|start"
-            android:text="username"
-            android:layout_marginStart="3dp"/>
-    </RelativeLayout>
+            android:text="@string/name_placeholder"
+            android:textStyle="bold"
+            android:textSize="13sp"/>
+    </LinearLayout>
 
-
-    <RelativeLayout
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_weight="2">
-
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:gravity="center_horizontal|center_vertical"
+        android:orientation="vertical"
+        android:layout_weight="1">
         <TextView
             android:id="@+id/gamesPlayed"
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_alignParentStart="true"
-            android:layout_centerVertical="true"
-            android:gravity="left"
-            android:text="150" />
-    </RelativeLayout>
+            android:text="@string/hundreds_placeholder"
+            android:gravity="center_horizontal"
+            android:textStyle="bold"
+            android:textSize="15sp"/>
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_horizontal"
+            android:text="@string/games"
+            android:textSize="12sp"/>
+    </LinearLayout>
 
-    <RelativeLayout
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_weight="2">
-
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:gravity="center_horizontal|center_vertical"
+        android:orientation="vertical"
+        android:layout_weight="1">
         <TextView
             android:id="@+id/wins"
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_centerVertical="true"
-            android:layout_gravity="right"
-            android:text="200" />
-    </RelativeLayout>
+            android:text="@string/hundreds_placeholder"
+            android:gravity="center_horizontal"
+            android:textStyle="bold"
+            android:textSize="15sp"/>
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_horizontal"
+            android:text="@string/wins"
+            android:textSize="12sp"/>
+    </LinearLayout>
 
-    <RelativeLayout
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_weight="2">
-
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:gravity="center_horizontal|center_vertical"
+        android:orientation="vertical"
+        android:layout_weight="1">
         <TextView
             android:id="@+id/shutouts"
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_centerVertical="true"
-            android:layout_gravity="right"
-            android:text="200" />
-    </RelativeLayout>
+            android:text="@string/hundreds_placeholder"
+            android:gravity="center_horizontal"
+            android:textStyle="bold"
+            android:textSize="15sp"/>
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_horizontal"
+            android:text="@string/shutouts"
+            android:textSize="12sp"/>
+    </LinearLayout>
 
-    <RelativeLayout
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_weight="2">
-
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:gravity="center_horizontal|center_vertical"
+        android:orientation="vertical"
+        android:layout_weight="1"
+        android:layout_marginEnd="5dp">
         <TextView
             android:id="@+id/points"
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_centerVertical="true"
-            android:layout_gravity="right"
-            android:text="200" />
-    </RelativeLayout>
-</TableRow>
+            android:text="@string/hundreds_placeholder"
+            android:textColor="@color/purple_200"
+            android:gravity="center_horizontal"
+            android:textStyle="bold"
+            android:textSize="18sp"/>
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_horizontal"
+            android:text="@string/points"
+            android:tooltipText="@string/poolPoints"
+            android:textSize="12sp"/>
+    </LinearLayout>
+</LinearLayout>

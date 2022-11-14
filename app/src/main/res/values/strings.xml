@@ -7,4 +7,25 @@
     <string name="name_placeholder">Name Placeholder</string>
     <string name="tens_placeholder">34</string>
     <string name="hundreds_placeholder">226</string>
+    <string name="goalies_string">Goalies</string>
+    <string name="players_string">Players</string>
+    <string name="goals">Goals</string>
+    <string name="goals_letter">G</string>
+    <string name="assists">Assists</string>
+    <string name="assists_letter">A</string>
+    <string name="games">Games</string>
+    <string name="games_played">Games Played</string>
+    <string name="games_played_letter">GP</string>
+    <string name="hat_tricks">Hat Tricks</string>
+    <string name="hat_tricks_dips">3G</string>
+    <string name="hat_trick_letter">HT</string>
+    <string name="wins">Wins</string>
+    <string name="wins_letter">W</string>
+    <string name="shutouts">Shutouts</string>
+    <string name="shutouts_letter">S</string>
+    <string name="total">Total</string>
+    <string name="total_letter">T</string>
+    <string name="points">Points</string>
+    <string name="poolPoints">Pool Points</string>
+    <string name="position">Position</string>
 </resources>
