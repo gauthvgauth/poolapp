@@ -11,24 +11,19 @@ import random.cool.poolapp.pool.players.Player;
 import random.cool.poolapp.pool.players.stats.GoalieStats;
 import random.cool.poolapp.pool.players.stats.PlayerStats;
 
-public class PoolStatsManager {
+public class StatsManager {
     private PoolerList _poolers = new PoolerList();
-    private static PoolStatsManager instance = null;
+    private static StatsManager instance = null;
     public boolean dataReady = false;
-    private final int GOALIE_WINS_MODIFIER = 3;
-    private final int GOALIE_SHUTOUT_MODIFIER = 2;
-    private final int GOAL_MODIFIER = 1;
-    private final int ASSISTS_MODIFIER = 1;
-    private final int HAT_TRICK_MODIFIER = 2;
 
-    public static PoolStatsManager getInstance() {
+    public static StatsManager getInstance() {
         if (instance == null) {
-            instance = new PoolStatsManager();
+            instance = new StatsManager();
         }
         return instance;
     }
 
-    private PoolStatsManager() {}
+    private StatsManager() {}
 
     public void loadInitialData(Context context) {
         for(PoolerIds poolerId : PoolerIds.values()) {
@@ -78,11 +73,11 @@ public class PoolStatsManager {
     }
 
     public int calculatePoolPoints(PlayerStats stats) {
-        return stats.getGoals() * GOAL_MODIFIER + stats.getAssists() * ASSISTS_MODIFIER + stats.getHatTricks() * HAT_TRICK_MODIFIER;
+        return stats.getGoals() * PoolPoints.GOAL_MODIFIER + stats.getAssists() * PoolPoints.ASSISTS_MODIFIER + stats.getHatTricks() * PoolPoints.HAT_TRICK_MODIFIER;
     }
 
     public int calculatePoolPoints(GoalieStats stats) {
-        return stats.getWins() * GOALIE_WINS_MODIFIER + stats.getShutouts() * GOALIE_SHUTOUT_MODIFIER;
+        return stats.getWins() * PoolPoints.GOALIE_WINS_MODIFIER + stats.getShutouts() * PoolPoints.GOALIE_SHUTOUT_MODIFIER;
     }
 
     public ArrayList<Player> getSortedPlayersList(PoolerIds id) {

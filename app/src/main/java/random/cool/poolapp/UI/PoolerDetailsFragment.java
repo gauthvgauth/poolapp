@@ -14,7 +14,7 @@ import java.util.ArrayList;
 
 import random.cool.poolapp.R;
 import random.cool.poolapp.databinding.DetailsFragmentBinding;
-import random.cool.poolapp.pool.PoolStatsManager;
+import random.cool.poolapp.pool.StatsManager;
 import random.cool.poolapp.pool.PoolerIds;
 import random.cool.poolapp.pool.players.Goalie;
 import random.cool.poolapp.pool.players.Player;
@@ -37,7 +37,7 @@ public class PoolerDetailsFragment extends Fragment {
     }
 
     private void fillPlayersTable(PoolerIds id) {
-        ArrayList<Player> sortedPlayers = PoolStatsManager.getInstance().getSortedPlayersList(id);
+        ArrayList<Player> sortedPlayers = StatsManager.getInstance().getSortedPlayersList(id);
 
         LinearLayout playersTable = binding.forwardsGrid;
         for (Player player : sortedPlayers) {
@@ -65,13 +65,13 @@ public class PoolerDetailsFragment extends Fragment {
             hatTricks.setText(String.valueOf(stats.getHatTricks()));
             // Set total pool points
             TextView poolPoints = row.findViewById(R.id.points);
-            poolPoints.setText(String.valueOf(PoolStatsManager.getInstance().calculatePoolPoints(stats)));
+            poolPoints.setText(String.valueOf(StatsManager.getInstance().calculatePoolPoints(stats)));
             playersTable.addView(row);
         }
     }
 
     private void fillGoaliesTable(PoolerIds id) {
-        ArrayList<Goalie> sortedGoalies = PoolStatsManager.getInstance().getSortedGoaliesList(id);
+        ArrayList<Goalie> sortedGoalies = StatsManager.getInstance().getSortedGoaliesList(id);
 
         LinearLayout goaliesTable = binding.goaliesGrid;
         for (Goalie player : sortedGoalies) {
@@ -92,7 +92,7 @@ public class PoolerDetailsFragment extends Fragment {
             playerAssists.setText(String.valueOf(stats.getShutouts()));
             // Set total pool points
             TextView poolPoints = row.findViewById(R.id.points);
-            poolPoints.setText(String.valueOf(PoolStatsManager.getInstance().calculatePoolPoints(stats)));
+            poolPoints.setText(String.valueOf(StatsManager.getInstance().calculatePoolPoints(stats)));
             goaliesTable.addView(row);
         }
     }

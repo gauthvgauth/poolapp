@@ -25,9 +25,6 @@ public class PoolerData {
     private ArrayList<Goalie> _goalies = new ArrayList<>();
     private int _totalPoolPoints = 0;
 
-    // TODO: Get from the game endpoint
-    // TODO: Save everything to a file
-
     PoolerData(Context context, PoolerIds id) {
         _context = context;
         _id = id;

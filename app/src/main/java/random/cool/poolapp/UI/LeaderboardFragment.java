@@ -19,7 +19,7 @@ import java.util.List;
 
 import random.cool.poolapp.R;
 import random.cool.poolapp.databinding.LeaderboardFragmentBinding;
-import random.cool.poolapp.pool.PoolStatsManager;
+import random.cool.poolapp.pool.StatsManager;
 import random.cool.poolapp.pool.PoolerData;
 import random.cool.poolapp.pool.PoolerHelper;
 import random.cool.poolapp.pool.PoolerIds;
@@ -119,7 +119,7 @@ public class LeaderboardFragment extends Fragment implements TextView.OnClickLis
         new Thread(new Runnable() {
             @Override
             public void run() {
-                while(!PoolStatsManager.getInstance().dataReady) {
+                while(!StatsManager.getInstance().dataReady) {
                     try { // TODO: this is awful
                         Thread.sleep(200);
                     } catch (InterruptedException e) {
@@ -130,7 +130,7 @@ public class LeaderboardFragment extends Fragment implements TextView.OnClickLis
                 requireActivity().runOnUiThread(new Runnable() {
                     @Override
                     public void run() {
-                        PoolerList poolers = PoolStatsManager.getInstance().getPoolers();
+                        PoolerList poolers = StatsManager.getInstance().getPoolers();
                         LinearLayout table = binding.leaderboardTable;
                         addPodiumRows(table, poolers.subList(0, 3));
                         int position = 4;

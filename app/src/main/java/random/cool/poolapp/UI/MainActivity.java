@@ -10,7 +10,7 @@ import androidx.navigation.ui.NavigationUI;
 
 import random.cool.poolapp.R;
 import random.cool.poolapp.databinding.ActivityMainBinding;
-import random.cool.poolapp.pool.PoolStatsManager;
+import random.cool.poolapp.pool.StatsManager;
 
 public class MainActivity extends AppCompatActivity {
     private AppBarConfiguration appBarConfiguration;
@@ -29,22 +29,7 @@ public class MainActivity extends AppCompatActivity {
         appBarConfiguration = new AppBarConfiguration.Builder(navController.getGraph()).build();
         NavigationUI.setupActionBarWithNavController(this, navController, appBarConfiguration);
 
-        PoolStatsManager.getInstance().loadInitialData(getApplicationContext());
-
-//        navController.addOnDestinationChangedListener( new NavController.OnDestinationChangedListener() {
-//            @Override
-//            public void onDestinationChanged(@NonNull NavController controller, @NonNull NavDestination destination, @Nullable Bundle arguments) {
-//                if (destination.getId() == R.id.action_leaderboard_to_details) {
-//                    if (arguments != null) {
-//                        int value = arguments.getInt("poolerId");
-//                        String name = PoolStatsManager.getInstance().getPoolers().get(PoolerIds.values()[value]).getName();
-//
-//                        destination.setLabel(name);
-//                    }
-//                }
-//
-//            }
-//        });
+        StatsManager.getInstance().loadInitialData(getApplicationContext());
     }
 
     @Override
