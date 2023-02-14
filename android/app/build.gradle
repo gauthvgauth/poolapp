@@ -3,8 +3,17 @@ plugins {
     id 'org.jetbrains.kotlin.android'
 }
 
+apply plugin: 'org.mozilla.rust-android-gradle.rust-android'
+
+cargo {
+    module = "../../rusty-pool"       // Note, current directory is android/app/. Whatever directory contains your Cargo.toml
+    libname = "rustypool"          // Or whatever matches Cargo.toml's libname
+    targets = ["arm", "x86", "x86_64", "arm64"]
+}
+
 android {
     compileSdk 33
+    ndkVersion "25.2.9519653" // TODO: use local.properties instead
 
     defaultConfig {
         applicationId "random.cool.poolapp"
@@ -26,12 +35,16 @@ android {
         sourceCompatibility JavaVersion.VERSION_1_8
         targetCompatibility JavaVersion.VERSION_1_8
     }
+    kotlinOptions {
+        jvmTarget = '1.8'
+    }
     buildFeatures {
         viewBinding true
     }
 }
 
 dependencies {
+    implementation "net.java.dev.jna:jna:5.7.0@aar" // needed by uniffi
 
     implementation 'androidx.appcompat:appcompat:1.4.1'
     implementation 'com.google.android.material:material:1.6.1'
@@ -44,3 +57,18 @@ dependencies {
     androidTestImplementation 'androidx.test.ext:junit:1.1.3'
     androidTestImplementation 'androidx.test.espresso:espresso-core:3.4.0'
 }
+
+task rustBindings(type:Exec) {
+    println 'rust bindings'
+    workingDir '../../rusty-pool'
+    commandLine 'make', 'bindgen-kotlin'
+}
+task rustCompile(type:Exec) {
+    task -> task.dependsOn rustBindings
+    println 'rustCompile'
+    dependsOn("rustBindings")
+    workingDir '../../rusty-pool'
+    commandLine 'make', 'android'
+}
+
+preBuild.dependsOn rustCompile
