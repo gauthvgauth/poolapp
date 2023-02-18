@@ -1,3 +1,60 @@
+interface Context {
+    constructor();
+    PlayerStats get_player_stats(u32 player_id);
+    GoalieStats get_goalie_stats(u32 player_id);
+};
+
+dictionary PlayerStats {
+    string? timeOnIce;
+    u8 assists;
+    u8 goals;
+    u8 pim;
+    u32 shots;
+    u8 games;
+    u8 hits;
+    u8 powerPlayGoals;
+    u8 powerPlayPoints;
+    string? powerPlayTimeOnIce;
+    string? evenTimeOnIce;
+    string penaltyMinutes;
+    float? faceOffPct;
+    float? shotPct;
+    u8 gameWinningGoals;
+    u8 overTimeGoals;
+    u8 shortHandedGoals;
+    u8 shortHandedPoints;
+    string? shortHandedTimeOnIce;
+    u8 blocked;
+    i32 plusMinus;
+    u8 points;
+    u8? shifts;
+    u8 hat_tricks;
+};
+
+dictionary GoalieStats {
+    string? timeOnIce;
+    u8 ot;
+    u8 shutouts;
+    u32 saves;
+    u32 powerPlaySaves;
+    u32 shortHandedSaves;
+    u32 evenSaves;
+    u32 shortHandedShots;
+    u32 evenShots;
+    u32 powerPlayShots;
+    string? decision;
+    float? savePercentage;
+    u8 games;
+    u8? gamesStarted;
+    u32 shotsAgainst;
+    u32 goalsAgainst;
+    float? powerPlaySavePercentage;
+    float? shortHandedSavePercentage;
+    float? evenStrengthSavePercentage;
+    u8 wins;
+    u8 ot_losses;
+};
+
 namespace Rustypool {
     string rust_greeting(string name);
 };

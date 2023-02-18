@@ -9,9 +9,14 @@ cargo {
     module = "../../rusty-pool"       // Note, current directory is android/app/. Whatever directory contains your Cargo.toml
     libname = "rustypool"          // Or whatever matches Cargo.toml's libname
     targets = ["arm", "x86", "x86_64", "arm64"]
+    profile = 'release' // TODO: Implement this according to the current build variant
 }
 
 android {
+    signingConfigs {
+        release {
+        }
+    }
     compileSdk 33
     ndkVersion "25.2.9519653" // TODO: use local.properties instead
 
@@ -23,6 +28,7 @@ android {
         versionName "1.0"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        signingConfig signingConfigs.debug
     }
 
     buildTypes {

@@ -10,6 +10,10 @@ name = "rustypool"
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
 
 [dependencies]
+# Using rustls-tls seems to circumvent problems with openssl: https://logankeenan.com/posts/cross-platform-rust-http-request/
+reqwest = { version = "0.11.14", default-features = false, features = ["json", "rustls-tls", "blocking"] }
+serde = { version = "1.0.152", features = ["derive"] }
+serde_json = "1.0"
 uniffi = "0.22.0"
 uniffi_macros = "0.22.0"
 

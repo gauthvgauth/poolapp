@@ -11,7 +11,6 @@ import androidx.navigation.ui.NavigationUI.setupActionBarWithNavController
 import random.cool.poolapp.R
 import random.cool.poolapp.databinding.ActivityMainBinding
 import random.cool.poolapp.pool.StatsManager.Companion.instance
-import uniffi.Rustypool.rustGreeting
 
 class MainActivity : AppCompatActivity() {
     private var appBarConfiguration: AppBarConfiguration? = null
@@ -25,9 +24,6 @@ class MainActivity : AppCompatActivity() {
         appBarConfiguration = Builder(navController.graph).build()
         setupActionBarWithNavController(this, navController, appBarConfiguration!!)
         instance!!.loadInitialData(applicationContext)
-
-        val result = rustGreeting("foo")
-        Log.d("VINCENT", result)
     }
 
     override fun onSupportNavigateUp(): Boolean {

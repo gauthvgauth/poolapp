@@ -1,0 +1,71 @@
+use reqwest::{blocking::{Client, Response}, Error}; // todo use async
+use crate::nhl_player::PlayerId;
+use serde::de::DeserializeOwned;
+use stats::PlayerStats;
+use response_definition::{StatsResponse, Stats};
+use self::stats::GoalieStats;
+
+pub mod stats;
+mod response_definition;
+
+const NHL_BASE_API: &str = "https://statsapi.web.nhl.com/api/v1";
+const CURRENT_NHL_SEASON: &str = "20222023";
+
+pub struct NhlApiHandler {
+    client: Client,
+}
+
+impl NhlApiHandler {
+    pub fn new() -> Self {
+        NhlApiHandler {
+            client: Client::new(),
+        }
+    }
+
+    pub fn get_player_stats(&self, player_id: PlayerId, season: Option<String>) -> Option<PlayerStats> {
+        let season_to_use = season.unwrap_or(CURRENT_NHL_SEASON.to_owned());
+        let stats: Option<Vec<Stats<PlayerStats>>> = self.get_stats(player_id, season_to_use);
+
+        if let Some(game_stats) = stats {
+            return Some(PlayerStats::new_from_all_games(game_stats));
+        }
+
+        return None;
+    }
+
+    pub fn get_goalie_stats(&self, player_id: PlayerId, season: Option<String>) -> Option<GoalieStats> {
+        let season_to_use = season.unwrap_or(CURRENT_NHL_SEASON.to_owned());
+        let stats: Option<Vec<Stats<GoalieStats>>> = self.get_stats(player_id, season_to_use);
+
+        if let Some(game_stats) = stats {
+            return Some(GoalieStats::new_from_all_games(game_stats));
+        }
+
+        return None;
+    }
+
+    fn get_stats<T>(&self, player_id: PlayerId, season: String) -> Option<Vec<Stats<T>>> where T: DeserializeOwned {
+        let stats_endpoint = format!("/people/{player_id}/stats?stats=gameLog&season={season}");
+
+        let result = self.request(&stats_endpoint);
+
+        if let Ok(response) = result {
+            let possible_json: Result<StatsResponse<T>, Error> = response.json();
+            if let Ok(stats_response) = possible_json {
+                return Some(stats_response.stats);
+            } else if let Some(error) = possible_json.err() {
+                println!("{}", error);
+            }
+        }
+
+        return None;
+    }
+
+    fn request(&self, endpoint: &String) -> Result<Response, Error> {
+        let mut url = NHL_BASE_API.to_owned();
+        url.push_str(endpoint);
+        let result = self.client.get(url.clone()).send();
+
+        return result;
+    }
+}

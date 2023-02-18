@@ -1,84 +1,31 @@
 package random.cool.poolapp.pool
 
+import android.util.Log
 import org.json.JSONException
 import org.json.JSONObject
 import random.cool.poolapp.pool.players.stats.GoalieStats
 import random.cool.poolapp.pool.players.stats.PlayerStats
+import uniffi.Rustypool.Context
 import java.io.*
 import java.net.HttpURLConnection
 import java.net.MalformedURLException
 import java.net.URL
+import kotlin.system.measureNanoTime
+import kotlin.system.measureTimeMillis
 
 class NhlApiHandler private constructor() {
     companion object {
         // TODO: https://statsapi.web.nhl.com/api/v1/game/ID/boxscore for boxscore
         // TODO: https://statsapi.web.nhl.com/api/v1/people/8477946/stats?stats=gameLog&season=20222023 for game by game
-
+        val context = Context()
         fun getPlayerStats(playerId: Int): PlayerStats {
-//      JSON for player stats is:
-//      stats -> parent
-//          splits -> Array of all games
-//              stat -> Sub-JSON Statistics for the current game
-//                  assists -> Assists for this game
-//                  goals -> Goals for this game
-//              date -> Date of the game
-            val jsonString = getStats(playerId)
-            var assists = 0
-            var goals = 0
-            var gamesPlayed = 0
-            var hatTricks = 0
-            try {
-                val obj = JSONObject(jsonString)
-                val statsParent = obj.getJSONArray("stats")
-                if (!statsParent.isNull(0)) {
-                    val splits = statsParent.getJSONObject(0).getJSONArray("splits")
-                    gamesPlayed = splits.length()
-                    for (i in 0 until splits.length()) {
-                        val currGame = splits.getJSONObject(i)
-                        assert(currGame.getString("season") == "20222023")
-                        val stats = currGame.getJSONObject("stat")
-                        assists += stats.getInt("assists")
-                        val gameGoals = stats.getInt("goals")
-                        goals += gameGoals
-                        hatTricks += Math.floorDiv(gameGoals, 3)
-                    }
-                }
-            } catch (e: JSONException) {
-                e.printStackTrace()
-            }
-            return PlayerStats(assists, goals, gamesPlayed, hatTricks)
+            val stats = context.getPlayerStats(playerId.toUInt())
+            return PlayerStats(stats.assists.toInt(), stats.goals.toInt(), stats.games.toInt(), stats.hatTricks.toInt())
         }
 
         fun getGoalieStats(playerId: Int): GoalieStats {
-//      JSON for goalie stats is:
-//      stats -> parent
-//          splits -> Array of all games
-//              stat -> Sub-JSON Statistics for the current game
-//                  shutouts -> 1 if it was a shutout, 0 if not
-//              date -> Date of the game
-//              isWin -> Whether this game was won
-            val jsonString = getStats(playerId)
-            var wins = 0
-            var shutouts = 0
-            var gamesPlayed = 0
-            try {
-                val obj = JSONObject(jsonString)
-                val statsParent = obj.getJSONArray("stats")
-                if (!statsParent.isNull(0)) {
-                    val splits = statsParent.getJSONObject(0).getJSONArray("splits")
-                    gamesPlayed = splits.length()
-                    for (i in 0 until splits.length()) {
-                        val currGame = splits.getJSONObject(i)
-                        assert(currGame.getString("season") == "20222023")
-                        wins += if (currGame.getBoolean("isWin")) 1 else 0
-                        val stats = currGame.getJSONObject("stat")
-                        shutouts += stats.getInt("shutouts")
-                    }
-                }
-            } catch (e: JSONException) {
-                e.printStackTrace()
-            }
-            return GoalieStats(wins, shutouts, gamesPlayed)
+            val stats = context.getGoalieStats(playerId.toUInt())
+            return GoalieStats(stats.wins.toInt(), stats.shutouts.toInt(), stats.games.toInt())
         }
 
         private fun getStats(playerId: Int): String? {
@@ -110,11 +57,6 @@ class NhlApiHandler private constructor() {
                     buffer.append(line+"\n")
                     line = reader.readLine()
                 }
-//                while (reader.readLine().also { line = it } != null) {
-//                    buffer.append(
-//                        line.trimIndent()
-//                    )
-//                }
                 return buffer.toString()
             } catch (e: IOException) {
                 e.printStackTrace()

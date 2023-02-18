@@ -4,3 +4,7 @@ bindgen-kotlin:
 
 android:
 	cd ../android && ./gradlew cargoBuild --info
+
+local:
+	make bindgen-kotlin
+	cargo build
