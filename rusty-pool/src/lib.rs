@@ -1,8 +1,10 @@
 use nhl_api::{NhlApiHandler, stats::{PlayerStats, GoalieStats}};
 use nhl_player::PlayerId;
+use pool::{Pooler, PoolSettings, PoolInfo};
 
 mod nhl_api;
 mod nhl_player;
+mod pool;
 
 pub struct Context {
     nhl_api_handler: NhlApiHandler,
@@ -13,6 +15,10 @@ impl Context {
         Context {
             nhl_api_handler: NhlApiHandler::new(),
         }
+    }
+
+    pub fn load_pool(&self) -> PoolInfo {
+        PoolInfo::new()
     }
 
     pub fn get_player_stats(&self, player_id: PlayerId) -> PlayerStats {
@@ -95,6 +101,20 @@ mod tests {
             assert_eq!(games_played, stats.games);
             assert_eq!(shutouts, stats.shutouts);
             assert_eq!(wins, stats.wins);
+        }
+    }
+
+    #[test]
+    fn can_load_pool_accurately() {
+        let ctx = Context::new();
+
+        let pool_info = ctx.load_pool();
+
+        for pooler in pool_info.poolers {
+            println!("{}", pooler.name);
+            assert_eq!(pooler.offense.len(), 10);
+            assert_eq!(pooler.defense.len(), 5);
+            assert_eq!(pooler.goalies.len(), 2);
         }
     }
 }
