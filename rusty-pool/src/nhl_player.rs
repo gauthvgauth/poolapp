@@ -1,8 +1,8 @@
 pub type PlayerId = u32;
 
 pub struct PlayerInfo {
-    id: PlayerId,
-    name: String
+    pub id: PlayerId,
+    pub name: String
 }
 
 impl PlayerInfo {
@@ -13,20 +13,22 @@ impl PlayerInfo {
 
 pub struct Player {
     pub player_info: PlayerInfo,
+    pub pool_points: u32,
 }
 
 impl Player {
     pub fn new(player_info: PlayerInfo) -> Self {
-        Player { player_info }
+        Player { player_info, pool_points: 0 }
     }
 }
 
 pub struct Goalie {
     pub player_info: PlayerInfo,
+    pub pool_points: u32,
 }
 
 impl Goalie {
     pub fn new(player_info: PlayerInfo) -> Self {
-        Goalie { player_info }
+        Goalie { player_info, pool_points: 0 }
     }
 }

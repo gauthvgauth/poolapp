@@ -111,7 +111,6 @@ mod tests {
         let pool_info = ctx.load_pool();
 
         for pooler in pool_info.poolers {
-            println!("{}", pooler.name);
             assert_eq!(pooler.offense.len(), 10);
             assert_eq!(pooler.defense.len(), 5);
             assert_eq!(pooler.goalies.len(), 2);
