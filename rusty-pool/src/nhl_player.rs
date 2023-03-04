@@ -1,3 +1,5 @@
+use crate::nhl_api::stats::{PlayerStats, GoalieStats};
+
 pub type PlayerId = u32;
 
 pub struct PlayerInfo {
@@ -12,23 +14,25 @@ impl PlayerInfo {
 }
 
 pub struct Player {
-    pub player_info: PlayerInfo,
+    pub info: PlayerInfo,
     pub pool_points: u32,
+    pub stats: Option<PlayerStats>,
 }
 
 impl Player {
     pub fn new(player_info: PlayerInfo) -> Self {
-        Player { player_info, pool_points: 0 }
+        Player { info: player_info, pool_points: 0, stats: None }
     }
 }
 
 pub struct Goalie {
-    pub player_info: PlayerInfo,
+    pub info: PlayerInfo,
     pub pool_points: u32,
+    pub stats: Option<GoalieStats>,
 }
 
 impl Goalie {
     pub fn new(player_info: PlayerInfo) -> Self {
-        Goalie { player_info, pool_points: 0 }
+        Goalie { info: player_info, pool_points: 0, stats: None }
     }
 }
