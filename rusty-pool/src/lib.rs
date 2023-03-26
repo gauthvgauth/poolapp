@@ -2,8 +2,8 @@ use nhl_api::{
     stats::{GoalieStats, PlayerStats},
     NhlApiHandler,
 };
-use nhl_player::PlayerId;
-use pool::{PoolInfo};
+use nhl_player::{PlayerId, Goalie, Player, PlayerInfo};
+use pool::{PoolInfo, PoolSettings, Pooler};
 
 mod nhl_api;
 mod nhl_player;
