@@ -29,8 +29,13 @@ dictionary PlayerInfo {
     string name;
 };
 
+dictionary PositionInfo {
+    string code;
+};
+
 dictionary Player {
     PlayerInfo info;
+    PositionInfo position;
     u32 pool_points;
     PlayerStats? stats;
 };

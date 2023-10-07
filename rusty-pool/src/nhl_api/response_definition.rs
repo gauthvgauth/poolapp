@@ -52,3 +52,15 @@ struct TeamInfo {
     name: String,
     link: String,
 }
+
+#[derive(Deserialize, Debug)]
+pub struct PlayerEndpointResponse {
+    pub people: Vec<FullPlayerInfo>,
+}
+
+#[derive(Deserialize, Debug)]
+pub struct FullPlayerInfo {
+    pub birthDate: String,
+    pub active: bool,
+    pub rookie: bool,
+}

@@ -2,7 +2,7 @@ use nhl_api::{
     stats::{GoalieStats, PlayerStats},
     NhlApiHandler,
 };
-use nhl_player::{PlayerId, Goalie, Player, PlayerInfo};
+use nhl_player::{PlayerId, Goalie, Player, PlayerInfo, PositionInfo};
 use pool::{PoolInfo, PoolSettings, Pooler};
 
 pub mod nhl_api;
@@ -292,8 +292,16 @@ mod tests {
 
         println!("{:?}", roster.unwrap());
         println!("");
-        let roster_last_year = handler.get_team_roster(nhl_api::team::TeamIds::Canadiens, Some("20222023".to_string()));
+        let roster_last_year = handler.get_team_roster(nhl_api::team::TeamIds::Canadiens, Some("20192020".to_string()));
         println!("{:?}", roster_last_year.unwrap());
+    }
+
+    #[test]
+    fn can_get_chara_info() {
+        let handler = NhlApiHandler::new();
+        let zdeno_full_info = handler.get_player_info(8465009, None);
+
+        assert_eq!(zdeno_full_info.unwrap().active, false);
     }
 }
 

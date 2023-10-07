@@ -2,7 +2,7 @@ use reqwest::{blocking::{Client, Response}, Error}; // todo use async
 use crate::nhl_player::PlayerId;
 use serde::de::DeserializeOwned;
 use stats::PlayerStats;
-use response_definition::{StatsResponse, Stats};
+use response_definition::{StatsResponse, Stats, PlayerEndpointResponse, FullPlayerInfo};
 use self::{stats::GoalieStats, team::TeamIds, team::TeamResponse};
 
 pub mod stats;
@@ -31,11 +31,33 @@ impl NhlApiHandler {
         let result = self.request(&teams_roster_endpoint);
 
         if let Ok(response) = result {
-            // print!("{:?}", response.text().unwrap());
             let possible_json: Result<TeamResponse, Error> = response.json();
             if let Ok(team_resp) = possible_json {
                 let team_1 = &team_resp.teams[0];
                 return Some(team_1.roster.clone());
+            } else if let Some(error) = possible_json.err() {
+                println!("{}", error);
+            }
+        }
+
+        return None;
+    }
+
+    pub fn get_player_info(&self, player_id: PlayerId, season: Option<String>) -> Option<FullPlayerInfo> {
+        let season_to_use = season.unwrap_or(CURRENT_NHL_SEASON.to_owned());
+        let player_info_endpoint = format!("/people/{player_id}");
+
+        let result = self.request(&player_info_endpoint);
+
+        if let Ok(response) = result {
+            let mut possible_json: Result<PlayerEndpointResponse, Error> = response.json();
+            if let Ok(mut full_resp) = possible_json {
+                // We only expect one player in each call
+                if let Some(player_info) =  full_resp.people.pop() {
+                    return Some(player_info);
+                } else {
+                    println!("Error: The response didn't contain a player for request on endpoint {}", player_info_endpoint);
+                }
             } else if let Some(error) = possible_json.err() {
                 println!("{}", error);
             }

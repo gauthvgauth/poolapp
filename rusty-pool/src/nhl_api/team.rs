@@ -3,6 +3,7 @@
 use serde::{Deserialize};
 
 use crate::nhl_player::PlayerId;
+use crate::nhl_player::Player;
 
 #[derive(PartialEq, Debug)]
 pub enum TeamIds {
@@ -54,23 +55,5 @@ pub struct TeamInfoPlusRoster {
 
 #[derive(Deserialize, Debug, Clone)]
 pub struct RosterResponse {
-    roster: Vec<PlayerDetails>,
-}
-
-#[derive(Deserialize, Debug, Clone)]
-pub struct PlayerDetails {
-    person: PersonInfo,
-    jerseyNumber: String,
-    position: PositionInfo
-}
-
-#[derive(Deserialize, Debug, Clone)]
-pub struct PersonInfo {
-    id: PlayerId,
-    fullName: String,
-}
-
-#[derive(Deserialize, Debug, Clone)]
-pub struct PositionInfo {
-    code: String,
+    pub roster: Vec<Player>,
 }
