@@ -6,7 +6,7 @@ use nhl_player::{PlayerId, Goalie, Player, PlayerInfo, PositionInfo};
 use pool::{PoolInfo, PoolSettings, Pooler};
 
 pub mod nhl_api;
-mod nhl_player;
+pub mod nhl_player;
 mod pool;
 
 pub struct Context {
