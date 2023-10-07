@@ -3,13 +3,14 @@ use crate::nhl_player::PlayerId;
 use serde::de::DeserializeOwned;
 use stats::PlayerStats;
 use response_definition::{StatsResponse, Stats};
-use self::stats::GoalieStats;
+use self::{stats::GoalieStats, team::TeamIds, team::TeamResponse};
 
 pub mod stats;
+pub mod team;
 mod response_definition;
 
 const NHL_BASE_API: &str = "https://statsapi.web.nhl.com/api/v1";
-const CURRENT_NHL_SEASON: &str = "20222023";
+const CURRENT_NHL_SEASON: &str = "20232024";
 
 pub struct NhlApiHandler {
     client: Client,
@@ -20,6 +21,27 @@ impl NhlApiHandler {
         NhlApiHandler {
             client: Client::new(),
         }
+    }
+
+    pub fn get_team_roster(&self, team_id: TeamIds, season: Option<String>) -> Option<team::RosterResponse> {
+        let season_to_use = season.unwrap_or(CURRENT_NHL_SEASON.to_owned());
+        let team_id_u8 = team_id as u8;
+        let teams_roster_endpoint = format!("/teams/{team_id_u8}?expand=team.roster&season={season_to_use}");
+
+        let result = self.request(&teams_roster_endpoint);
+
+        if let Ok(response) = result {
+            // print!("{:?}", response.text().unwrap());
+            let possible_json: Result<TeamResponse, Error> = response.json();
+            if let Ok(team_resp) = possible_json {
+                let team_1 = &team_resp.teams[0];
+                return Some(team_1.roster.clone());
+            } else if let Some(error) = possible_json.err() {
+                println!("{}", error);
+            }
+        }
+
+        return None;
     }
 
     pub fn get_player_stats(&self, player_id: PlayerId, season: Option<String>) -> Option<PlayerStats> {

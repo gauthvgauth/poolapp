@@ -5,7 +5,7 @@ use nhl_api::{
 use nhl_player::{PlayerId, Goalie, Player, PlayerInfo};
 use pool::{PoolInfo, PoolSettings, Pooler};
 
-mod nhl_api;
+pub mod nhl_api;
 mod nhl_player;
 mod pool;
 
@@ -277,6 +277,23 @@ mod tests {
                 }
             }
         }
+    }
+
+    #[test]
+    fn has_right_team_ids() {
+        assert!(nhl_api::team::TeamIds::RedWings as u8 == 17);
+        assert!(nhl_api::team::TeamIds::Canadiens as u8 == 8);
+    }
+
+    #[test]
+    fn can_get_canadiens_roster() {
+        let handler = NhlApiHandler::new();
+        let roster = handler.get_team_roster(nhl_api::team::TeamIds::Canadiens, None);
+
+        println!("{:?}", roster.unwrap());
+        println!("");
+        let roster_last_year = handler.get_team_roster(nhl_api::team::TeamIds::Canadiens, Some("20222023".to_string()));
+        println!("{:?}", roster_last_year.unwrap());
     }
 }
 
