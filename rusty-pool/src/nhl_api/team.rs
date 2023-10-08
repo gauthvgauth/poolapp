@@ -5,7 +5,7 @@ use serde::{Deserialize};
 use crate::nhl_player::PlayerId;
 use crate::nhl_player::Player;
 
-#[derive(PartialEq, Debug)]
+#[derive(PartialEq, Debug, Clone)]
 pub enum TeamIds {
     Devils = 1,
     Islanders,

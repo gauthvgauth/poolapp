@@ -23,6 +23,43 @@ impl NhlApiHandler {
         }
     }
 
+    pub fn get_all_team_ids() -> [TeamIds ; 32] {
+        return [
+            TeamIds::Devils,
+            TeamIds::Islanders,
+            TeamIds::Rangers,
+            TeamIds::Flyers,
+            TeamIds::Penguins,
+            TeamIds::Bruins,
+            TeamIds::Sabres,
+            TeamIds::Canadiens,
+            TeamIds::Senators,
+            TeamIds::MapleLeafs,
+            TeamIds::Hurricanes,
+            TeamIds::Panthers,
+            TeamIds::Lightning,
+            TeamIds::Capitals,
+            TeamIds::Blackhawks,
+            TeamIds::RedWings,
+            TeamIds::Predators,
+            TeamIds::Blues,
+            TeamIds::Flames,
+            TeamIds::Avalanche,
+            TeamIds::Oilers,
+            TeamIds::Canucks,
+            TeamIds::Ducks,
+            TeamIds::Stars,
+            TeamIds::Kings,
+            TeamIds::Sharks,
+            TeamIds::BlueJackets,
+            TeamIds::Wild,
+            TeamIds::Jets,
+            TeamIds::Coyotes,
+            TeamIds::GoldenKnights,
+            TeamIds::Kraken,
+        ]
+    }
+
     pub fn get_team_roster(&self, team_id: TeamIds, season: Option<String>) -> Option<Vec<Player>> {
         let season_to_use = season.unwrap_or(CURRENT_NHL_SEASON.to_owned());
         let team_id_u8 = team_id as u8;
