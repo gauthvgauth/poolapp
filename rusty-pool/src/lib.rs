@@ -299,9 +299,20 @@ mod tests {
     #[test]
     fn can_get_chara_info() {
         let handler = NhlApiHandler::new();
-        let zdeno_full_info = handler.get_player_info(8465009, None);
+        let zdeno_full_info = handler.get_player_info(8465009, None).unwrap();
 
-        assert_eq!(zdeno_full_info.unwrap().active, false);
+        assert_eq!(zdeno_full_info.active, false);
+        assert_eq!(zdeno_full_info.primaryPosition.code, "D".to_string());
+    }
+
+    #[test]
+    fn can_get_2018_draft_prospects() {
+        let handler = NhlApiHandler::new();
+        let prospects = handler.get_draft("2018".to_string()).unwrap();
+
+        assert!(prospects.iter().any(|prospect| prospect.name == "Jesperi Kotkaniemi".to_string()));
+        let kotaniemi_id = handler.get_prospect_player_id(71161);
+        assert!(kotaniemi_id.unwrap() == 8480829);
     }
 }
 

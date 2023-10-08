@@ -2,7 +2,6 @@
 #![allow(dead_code)]
 use serde::{Deserialize};
 
-use crate::nhl_player::PlayerId;
 use crate::nhl_player::Player;
 
 #[derive(PartialEq, Debug, Clone)]

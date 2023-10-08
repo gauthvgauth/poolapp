@@ -3,11 +3,12 @@ use crate::nhl_player::{PlayerId, Player};
 use serde::de::DeserializeOwned;
 use stats::PlayerStats;
 use response_definition::{StatsResponse, Stats, PlayerEndpointResponse, FullPlayerInfo};
-use self::{stats::GoalieStats, team::TeamIds, team::TeamResponse};
+use self::{stats::GoalieStats, team::TeamIds, team::TeamResponse, draft_response::{DraftResponse, DraftProspectInfo, Prospect, ProspectResponse, ProspectInfo}};
 
 pub mod stats;
 pub mod team;
 mod response_definition;
+mod draft_response;
 
 const NHL_BASE_API: &str = "https://statsapi.web.nhl.com/api/v1";
 const CURRENT_NHL_SEASON: &str = "20232024";
@@ -98,6 +99,57 @@ impl NhlApiHandler {
             } else if let Some(error) = possible_json.err() {
                 println!("{}", error);
             }
+        }
+
+        return None;
+    }
+
+    pub fn get_draft(&self, year: String) -> Option<Vec<Prospect>> {
+        let draft_endpoint = format!("/draft/{year}");
+        let request_response = self.request(&draft_endpoint);
+
+        if let Ok(response) = request_response {
+            let mut possible_json: Result<DraftResponse, Error> = response.json();
+            if let Ok(mut draft_response) = possible_json {
+                // Here we need to loop through the drafts and concatenata all players together
+                // We only expect one draft per response
+                let draft = draft_response.drafts.pop().unwrap();
+                let mut ret = Vec::new();
+                for round in draft.rounds {
+                    for pick in round.picks {
+                        if let Some(prospect_id) = pick.prospect.id {
+                            ret.push(Prospect{id: prospect_id, name: pick.prospect.fullName});
+                        }
+                    }
+                }
+                return Some(ret);
+            } else if let Some(error) = possible_json.err() {
+                println!("{}", error);
+            }
+        } else if let Some(error) = request_response.err() {
+            println!("{}", error);
+        }
+
+        return None;
+    }
+
+    pub fn get_prospect_player_id(&self, prospect_id: u32) -> Option<PlayerId> {
+        let prospects_endpoint = format!("/draft/prospects/{prospect_id}");
+        let request_response = self.request(&prospects_endpoint);
+
+        if let Ok(response) = request_response {
+            let possible_json: Result<ProspectResponse, Error> = response.json();
+            if let Ok(prosect_response) = possible_json {
+                if prosect_response.prospects.len() > 0 {
+                    return Some(prosect_response.prospects[0].nhlPlayerId);
+                } else {
+                    println!("Unexpected, no ID for prospect with id {prospect_id}");
+                }
+            } else if let Some(error) = possible_json.err() {
+                println!("{}", error);
+            }
+        } else if let Some(error) = request_response.err() {
+            println!("{}", error);
         }
 
         return None;

@@ -1,13 +1,12 @@
-use reqwest::header::TE;
+use rustypool::nhl_player::PlayerId;
 use sqlite::State;
 use std::collections::HashMap;
 
 use chrono::Datelike;
 use rustypool::nhl_api::team::TeamIds;
 use rustypool::nhl_api::NhlApiHandler;
-use rustypool::nhl_player::PlayerId;
 
-fn main() {
+fn update_db_with_rosters() {
     let connection = sqlite::open(":nhl_db:").unwrap();
 
     //     INSERT INTO players VALUES (8471679, 'Carey Price', 'G');
@@ -28,7 +27,7 @@ fn main() {
 
     println!("{:?}", found_players);
 
-    let mut nhl_handler = NhlApiHandler::new();
+    let nhl_handler = NhlApiHandler::new();
 
     let year = chrono::Utc::now().year();
     let teams = NhlApiHandler::get_all_team_ids();
@@ -72,4 +71,66 @@ fn main() {
             }
         }
     }
+}
+
+fn is_in_db(player_name: &String) -> bool {
+    let connection = sqlite::open(":nhl_db:").unwrap();
+    let query = format!("SELECT * FROM players WHERE name like \"%{player_name}%\"");
+    // println!("{query}");
+    let mut statement = connection.prepare(query).unwrap();
+
+    while let Ok(State::Row) = statement.next() {
+        return true;
+    }
+
+    return false;
+}
+
+fn update_db_with_drafts() {
+    let handler = NhlApiHandler::new();
+    let connection = sqlite::open(":nhl_db:").unwrap();
+    // let mut found_players = HashMap::new();
+
+    // TODO: query a draft, then, for each player:
+    // Check if known player in db, if so, continue,
+    // if not, get the player ID for them,
+    // then query to check if still active
+    let year = chrono::Utc::now().year();
+
+    for i in 8..9 {
+        println!("{}", year - i);
+        let prospects = handler.get_draft((year - i).to_string()).unwrap();
+        for prospect in prospects {
+            let id_opt = handler.get_prospect_player_id(prospect.id);
+
+            if let Some(id) = id_opt {
+                let player_details = handler.get_player_info(id, None);
+                if let Some(player_details_more) = player_details {
+                    if player_details_more.active && !is_in_db(&player_details_more.fullName) {
+                        // println!("Adding {} to DB", player_details_more.fullName);
+                        let query = format!(
+                            "INSERT INTO players VALUES ({}, \"{}\", '{}');",
+                            player_details_more.id,
+                            player_details_more.fullName,
+                            player_details_more.primaryPosition.code
+                        );
+                        // println!("{}", query);
+                        connection.execute(query).unwrap();
+                    } else {
+                        // println!("{} already in DB!", prospect.name);
+                    }
+                } else {
+                    println!("couldnt get player details {}", prospect.name);
+                }
+            } else {
+                println!("Couldn't find player ID for {}", prospect.name);
+            }
+        }
+    }
+}
+
+fn main() {
+    // update_db_with_rosters();
+    update_db_with_drafts();
+    // is_in_db(&"Ivan Zhyhalau".to_string());
 }
