@@ -2,6 +2,8 @@
 #![allow(dead_code)]
 use serde::{Deserialize};
 
+use crate::nhl_player::{PlayerId, PositionInfo};
+
 #[derive(Deserialize, Debug)]
 pub struct StatsResponse<T> {
     copyright: String,
@@ -47,8 +49,25 @@ struct GameInfoContent {
 }
 
 #[derive(Deserialize, Debug)]
-struct TeamInfo {
-    id: u8,
-    name: String,
-    link: String,
+pub struct TeamInfo {
+    pub id: u8,
+    pub name: String,
+    pub link: String,
+}
+
+#[derive(Deserialize, Debug)]
+pub struct PlayerEndpointResponse {
+    pub people: Vec<FullPlayerInfo>,
+}
+
+#[derive(Deserialize, Debug)]
+pub struct FullPlayerInfo {
+    pub id: PlayerId,
+    pub fullName: String,
+    pub birthDate: String,
+    pub active: bool,
+    pub rookie: bool,
+    pub rosterStatus: String,
+    pub currentTeam: Option<TeamInfo>,
+    pub primaryPosition: PositionInfo,
 }

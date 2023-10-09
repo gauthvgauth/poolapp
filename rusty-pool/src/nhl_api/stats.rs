@@ -4,7 +4,7 @@ use std::ops;
 use serde::{Deserialize};
 use super::response_definition::Stats;
 
-#[derive(Deserialize, Debug)]
+#[derive(Deserialize, Debug, Clone)]
 pub struct PlayerStats {
     pub timeOnIce: Option<String>,
     pub assists: u8,

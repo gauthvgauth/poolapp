@@ -2,6 +2,48 @@ interface Context {
     constructor();
     PlayerStats get_player_stats(u32 player_id);
     GoalieStats get_goalie_stats(u32 player_id);
+    PoolInfo load_pool();
+};
+
+dictionary PoolInfo {
+    PoolSettings settings;
+    sequence<Pooler> poolers;
+};
+
+dictionary PoolSettings {
+    GoalieStats goalie_modifiers;
+    PlayerStats offense_modifiers;
+    PlayerStats defense_modifiers;
+};
+
+dictionary Pooler {
+    string name;
+    u32 pool_points;
+    sequence<Player> offense;
+    sequence<Player> defense;
+    sequence<Goalie> goalies;
+};
+
+dictionary PlayerInfo {
+    u32 id;
+    string name;
+};
+
+dictionary PositionInfo {
+    string code;
+};
+
+dictionary Player {
+    PlayerInfo info;
+    PositionInfo position;
+    u32 pool_points;
+    PlayerStats? stats;
+};
+
+dictionary Goalie {
+    PlayerInfo info;
+    u32 pool_points;
+    GoalieStats? stats;
 };
 
 dictionary PlayerStats {
