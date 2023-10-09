@@ -1,4 +1,4 @@
-use rustypool::nhl_player::PlayerId;
+use rustypool::nhl_player::{PlayerId, Player, PlayerInfo};
 use sqlite::State;
 use std::collections::HashMap;
 
@@ -31,7 +31,9 @@ fn update_db_with_rosters() {
 
     let year = chrono::Utc::now().year();
     let teams = NhlApiHandler::get_all_team_ids();
-    for current_team in teams {
+    // for current_team in teams {
+    let current_team = TeamIds::Blackhawks;
+    {
         println!("{:?}", current_team);
         let mut max_year_back = 10;
         if current_team == TeamIds::GoldenKnights {
@@ -52,7 +54,7 @@ fn update_db_with_rosters() {
                         let player_details = nhl_handler
                             .get_player_info(player.info.id, Some(season_string.clone()));
                         if let Some(player_details_more) = player_details {
-                            if player_details_more.active {
+                            if player_details_more.active /*|| player_details_more.rosterStatus != "N"*/ {
                                 found_players.insert(player.info.id, player_details_more.active);
                                 let query = format!(
                                     "INSERT INTO players VALUES ({}, \"{}\", '{}');",
@@ -129,8 +131,48 @@ fn update_db_with_drafts() {
     }
 }
 
+fn load_all() -> Vec<PlayerInfo> {
+    let connection = sqlite::open(":nhl_db:").unwrap();
+    let query = format!("SELECT * FROM players");
+    // println!("{query}");
+    let mut statement = connection.prepare(query).unwrap();
+
+    let mut ret = Vec::new();
+
+    while let Ok(State::Row) = statement.next() {
+        let id = statement.read::<i64, _>("id").unwrap();
+        let name = statement.read::<String, _>("name").unwrap();
+
+        ret.push(PlayerInfo {id: id as u32, name: name});
+    }
+
+    return ret;
+}
+
+fn update_db_with_teams()
+{
+    let players = load_all();
+    let handler = NhlApiHandler::new();
+    let connection = sqlite::open(":nhl_db:").unwrap();
+
+    for player in players {
+        let info = handler.get_player_info(player.id, None);
+        if let Some(info) = info {
+            if let Some(team) = info.currentTeam {
+                let query = format!("UPDATE players SET teamId = {} WHERE id = {};", team.id, player.id);
+                connection.execute(query).unwrap();
+            } else {
+                println!("NO TEAM for {}", player.name);
+            }
+        } else {
+            println!("No info for {}", player.name);
+        }
+    }
+}
+
 fn main() {
     // update_db_with_rosters();
-    update_db_with_drafts();
+    // update_db_with_drafts();
     // is_in_db(&"Ivan Zhyhalau".to_string());
+    // update_db_with_teams();
 }

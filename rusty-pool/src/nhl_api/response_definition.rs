@@ -49,10 +49,10 @@ struct GameInfoContent {
 }
 
 #[derive(Deserialize, Debug)]
-struct TeamInfo {
-    id: u8,
-    name: String,
-    link: String,
+pub struct TeamInfo {
+    pub id: u8,
+    pub name: String,
+    pub link: String,
 }
 
 #[derive(Deserialize, Debug)]
@@ -67,5 +67,7 @@ pub struct FullPlayerInfo {
     pub birthDate: String,
     pub active: bool,
     pub rookie: bool,
+    pub rosterStatus: String,
+    pub currentTeam: Option<TeamInfo>,
     pub primaryPosition: PositionInfo,
 }
